@@ -376,14 +376,6 @@ footer .copy{margin-top:20px;font:500 13px var(--en);color:#7880A8}
 @media (max-width:1080px){.track.v4{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.track.v4{grid-template-columns:1fr}}
 
-/* pages + page-turn */
-.page{display:none;background:var(--night)}
-.page.on{display:block}
-.page.turn{display:block;position:fixed;inset:0;overflow:hidden;z-index:15;transform-origin:left center;backface-visibility:hidden;box-shadow:30px 0 80px rgba(0,0,0,.6)}
-.page.turn.out{animation:turnOut .95s cubic-bezier(.55,.06,.3,1) forwards}
-.page.turn.in{animation:turnIn .95s cubic-bezier(.55,.06,.3,1) forwards}
-@keyframes turnOut{0%{transform:perspective(2200px) rotateY(0);filter:brightness(1)}100%{transform:perspective(2200px) rotateY(-105deg);filter:brightness(.45)}}
-@keyframes turnIn{0%{transform:perspective(2200px) rotateY(-105deg);filter:brightness(.45)}100%{transform:perspective(2200px) rotateY(0);filter:brightness(1)}}
 [tabindex="-1"]:focus{outline:none}
 nav ul a[aria-current="page"]{color:#fff}
 nav ul a[aria-current="page"]::after{transform:scaleX(1)}
@@ -397,6 +389,34 @@ nav ul a[aria-current="page"]::after{transform:scaleX(1)}
 .qgrid i{position:absolute;right:22px;top:22px;font-style:normal;color:var(--sky)}
 @media (max-width:860px){.qgrid{grid-template-columns:1fr 1fr}}
 @media (max-width:520px){.qgrid{grid-template-columns:1fr}}
+
+/* book mode: one screen = one sheet, turned like a page */
+.pager,.hint{display:none}
+html.bookmode,html.bookmode body{height:100%;overflow:hidden}
+.bookmode .folio{position:fixed;inset:0;overflow:hidden;background:var(--night);perspective:2400px}
+.bookmode .sheet{position:absolute;inset:0;display:none;flex-direction:column;overflow:hidden;background:var(--night)}
+.bookmode .sheet.on,.bookmode .sheet.turn{display:flex}
+.bookmode .sheet.on{z-index:1}
+.bookmode .sheet>.band{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;margin:0;padding-block:calc(var(--navh) + 14px) 64px}
+.bookmode .sheet>.band+.band{padding-top:8px}
+.bookmode .sheet>.band:has(+footer){padding-bottom:20px}
+.bookmode .sheet>footer{flex:none}
+.bookmode .sheet>.hero{flex:1 1 auto;min-height:0}
+.bookmode .sheet.turn{z-index:5;transform-origin:left center;backface-visibility:hidden;box-shadow:24px 0 70px rgba(0,0,0,.65)}
+.bookmode .sheet.turn.out{animation:turnOut .9s cubic-bezier(.55,.06,.3,1) forwards}
+.bookmode .sheet.turn.in{animation:turnIn .9s cubic-bezier(.55,.06,.3,1) forwards}
+@keyframes turnOut{0%{transform:rotateY(0);filter:brightness(1)}100%{transform:rotateY(-105deg);filter:brightness(.4)}}
+@keyframes turnIn{0%{transform:rotateY(-105deg);filter:brightness(.4)}100%{transform:rotateY(0);filter:brightness(1)}}
+.bookmode .pager{display:flex;align-items:center;gap:6px;position:fixed;right:28px;bottom:22px;z-index:30;padding:6px;border-radius:999px;background:rgba(7,11,36,.8);border:1px solid var(--line);backdrop-filter:blur(10px)}
+.pager button{width:38px;height:38px;border-radius:50%;border:0;background:transparent;color:var(--ink);font-size:20px;line-height:1;cursor:pointer}
+.pager button:hover:not(:disabled){background:rgba(126,150,255,.18)}
+.pager button:disabled{opacity:.3;cursor:default}
+.pager span{font:700 13px var(--en);color:var(--mute);min-width:64px;text-align:center;font-variant-numeric:tabular-nums}
+.pager span b{color:var(--ink)}
+.bookmode .hint{display:block;position:fixed;left:50%;bottom:30px;translate:-50% 0;z-index:30;font:500 13px var(--kr);color:var(--mute);pointer-events:none;transition:opacity .6s}
+.hint.gone{opacity:0}
+.bookmode .pboard{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bookmode .pboard .prj{margin:0}
 
 /* responsive */
 @media (max-width:1080px){
@@ -445,8 +465,8 @@ nav ul a[aria-current="page"]::after{transform:scaleX(1)}
 </nav>
 
 <main id="main" tabindex="-1">
-<div class="pages">
-<div class="page" data-page="home">
+<div class="folio" id="folio">
+<div class="sheet" data-page="home">
 <header class="hero" id="top">
   <canvas id="net" aria-hidden="true"></canvas>
   <div class="wrap">
@@ -473,7 +493,8 @@ nav ul a[aria-current="page"]::after{transform:scaleX(1)}
     </div>
   </div>
 </header>
-
+</div>
+<div class="sheet" data-page="home">
 <section class="band explore" id="explore" aria-labelledby="h-explore">
   <div class="wrap">
     <p class="eyebrow">Explore</p>
@@ -482,7 +503,7 @@ nav ul a[aria-current="page"]::after{transform:scaleX(1)}
   </div>
 </section>
 </div>
-<div class="page" data-page="lumi">
+<div class="sheet" data-page="lumi">
 <section class="band lumi" id="lumi" aria-labelledby="h-lumi">
   <div class="wrap lrow">
     <div>
@@ -509,6 +530,10 @@ nav ul a[aria-current="page"]::after{transform:scaleX(1)}
       <figcaption>LUMI를 중심으로 미디어, 출판, 앱, 마케팅 사업이 연결된 구조</figcaption>
     </figure>
   </div>
+</section>
+</div>
+<div class="sheet" data-page="lumi">
+<section class="band lumi" id="lumi-tech" aria-label="LUMI 기술의 원천">
   <div class="wrap">
     <div class="arch reveal">
       <p class="eyebrow b">Core Technology · 기술의 원천</p>
@@ -539,6 +564,10 @@ nav ul a[aria-current="page"]::after{transform:scaleX(1)}
       <p class="disc">ChatGPT, Claude, Gemini, Grok은 각 회사의 상표이며, 우피라는 각 회사의 공개 API를 이용합니다.</p>
     </div>
   </div>
+</section>
+</div>
+<div class="sheet" data-page="lumi">
+<section class="band lumi" id="lumi-console" aria-label="LUMI 운영 현황">
   <div class="wrap">
     <div class="console reveal" role="group" aria-label="LUMI 운영 콘솔 요약">
       <div class="cbar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><b>LUMI · AI ORCHESTRATOR</b><span class="cp warn">PAPER MODE</span><span class="cp lock">EXECUTION LOCKED</span><span class="cp ok">24H RUNNING</span></div>
@@ -571,9 +600,10 @@ nav ul a[aria-current="page"]::after{transform:scaleX(1)}
       <div><p class="ch">실거래 전에 반드시 거칠 단계</p><ol><li>모의 손익과 체결 기록 대사</li><li>수수료·슬리피지를 반영한 전략 재검증</li><li>시세 이상·연결 끊김 시 주문 자동 차단 시험</li><li>법률·인허가 검토 후 제한된 규모로 전환</li></ol></div>
     </div>
   </div>
+
 </section>
 </div>
-<div class="page" data-page="biz">
+<div class="sheet" data-page="biz">
 <section class="band biz" id="biz" aria-labelledby="h-biz">
   <div class="wrap">
     <p class="eyebrow">Structure</p>
@@ -592,7 +622,8 @@ nav ul a[aria-current="page"]::after{transform:scaleX(1)}
     </div>
   </div>
 </section>
-
+</div>
+<div class="sheet" data-page="biz">
 <section class="band projects" id="projects" aria-labelledby="h-projects">
   <div class="wrap">
     <p class="eyebrow">Projects</p>
@@ -604,7 +635,7 @@ nav ul a[aria-current="page"]::after{transform:scaleX(1)}
   </div>
 </section>
 </div>
-<div class="page" data-page="media">
+<div class="sheet" data-page="media">
 <section class="band media" id="media" aria-labelledby="h-media">
   <div class="wrap">
     <p class="eyebrow">New Media · 준비 중</p>
@@ -630,7 +661,7 @@ nav ul a[aria-current="page"]::after{transform:scaleX(1)}
   </div>
 </section>
 </div>
-<div class="page" data-page="books">
+<div class="sheet" data-page="books">
 <section class="band books" id="books" aria-labelledby="h-books">
   <div class="wrap detail">
     <div class="reveal">
@@ -654,7 +685,7 @@ nav ul a[aria-current="page"]::after{transform:scaleX(1)}
   </div>
 </section>
 </div>
-<div class="page" data-page="game">
+<div class="sheet" data-page="game">
 <section class="band game" id="game" aria-labelledby="h-game">
   <div class="wrap detail">
     <div class="bwrap reveal">
@@ -681,7 +712,7 @@ nav ul a[aria-current="page"]::after{transform:scaleX(1)}
   </div>
 </section>
 </div>
-<div class="page" data-page="vision">
+<div class="sheet" data-page="vision">
 <section class="band road" id="vision" aria-labelledby="h-vision">
   <div class="wrap">
     <p class="eyebrow">Vision</p>
@@ -696,7 +727,7 @@ nav ul a[aria-current="page"]::after{transform:scaleX(1)}
   </div>
 </section>
 </div>
-<div class="page" data-page="about">
+<div class="sheet" data-page="about">
 <section class="band about" id="about" aria-labelledby="h-about">
   <div class="wrap row">
     <div class="reveal">
@@ -715,7 +746,6 @@ nav ul a[aria-current="page"]::after{transform:scaleX(1)}
     </ul>
   </div>
 </section>
-
 <section class="band news" id="news" aria-labelledby="h-news">
   <div class="wrap">
     <p class="eyebrow b">News</p>
@@ -726,7 +756,8 @@ nav ul a[aria-current="page"]::after{transform:scaleX(1)}
     </ul>
   </div>
 </section>
-
+</div>
+<div class="sheet" data-page="join">
 <section class="band cta" id="join" aria-labelledby="h-join">
   <div class="wrap">
     <h2 id="h-join">미래를 밝힐 다음 이야기를<br>우피라와 함께 만들어요</h2>
@@ -734,10 +765,6 @@ nav ul a[aria-current="page"]::after{transform:scaleX(1)}
     <a class="btn fire" href="mailto:contact@woopyra.com">contact@woopyra.com <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </div>
 </section>
-</div>
-</div>
-</main>
-
 <footer>
   <div class="wrap">
     <div class="top">
@@ -748,6 +775,13 @@ nav ul a[aria-current="page"]::after{transform:scaleX(1)}
     <p class="copy">© 2026 WOOPYRA CORE LABS. All rights reserved.</p>
   </div>
 </footer>
+</div>
+</div>
+<div class="pager" id="pager" aria-label="페이지 넘기기"><button type="button" id="pgPrev" aria-label="이전 페이지">‹</button><span id="pgNum" aria-live="polite"></span><button type="button" id="pgNext" aria-label="다음 페이지">›</button></div>
+<p class="hint" id="hint">마우스 휠 · 방향키로 한 장씩 넘겨 보세요</p>
+</main>
+
+
 
 <script>
 {
@@ -763,47 +797,96 @@ const onScroll = () => nav.classList.toggle('on', scrollY > 30);
 addEventListener('scroll', onScroll, {passive:true}); onScroll();
 
 
-/* pages: one menu item = one page, turned like a book */
-const pages = [...document.querySelectorAll('.page')], order = pages.map(p => p.dataset.page);
-let cur = null, busy = false;
+/* book mode: wide screens show one sheet at a time, turned like a page; no scrolling */
+const bookQ = matchMedia('(min-width: 861px) and (min-height: 560px)');
+const sheets = [...document.querySelectorAll('.sheet')];
 const navLinks = [...document.querySelectorAll('#navlist a')];
-function land(el, pg, quiet) {
-  const t = el && el !== pg && pg.firstElementChild !== el && !el.classList.contains('hero') ? el : null;
-  if (t) t.scrollIntoView({block:'start'}); else scrollTo(0, 0);
-  const h = (t || pg).querySelector('h2, h1');
-  if (h && !quiet) { h.setAttribute('tabindex', '-1'); h.focus({preventScroll:true}); }
-  navLinks.forEach(a => { const tg = document.querySelector(a.getAttribute('href')); a.toggleAttribute('aria-current', !!tg && tg.closest('.page') === pg); if (a.hasAttribute('aria-current')) a.setAttribute('aria-current', 'page'); });
-  onScroll();
+const pgNum = document.getElementById('pgNum'), pgPrev = document.getElementById('pgPrev'), pgNext = document.getElementById('pgNext'), hint = document.getElementById('hint');
+let book = false, at = 0, busy = false;
+const sheetOf = id => { const el = id && document.getElementById(id); const sh = el && el.closest('.sheet'); return sh ? sheets.indexOf(sh) : -1; };
+function fit(sh) {
+  const wraps = [...sh.querySelectorAll(':scope > .band > .wrap, :scope > footer > .wrap')];
+  wraps.forEach(w => w.style.zoom = '');
+  if (sh.querySelector(':scope > .hero')) return;
+  for (let k = 0; k < 4; k++) {
+    const over = sh.scrollHeight - sh.clientHeight;
+    if (over <= 1) return;
+    const wsum = wraps.reduce((t, w) => t + w.getBoundingClientRect().height, 0);
+    const cur = parseFloat(wraps[0]?.style.zoom || 1);
+    const z = Math.max(.5, cur * (wsum - over) / wsum - .01);
+    wraps.forEach(w => w.style.zoom = z.toFixed(3));
+  }
 }
-function go(hash, first) {
-  const id = (hash || '').slice(1) || 'top';
-  const el = document.getElementById(id), pg = (el && el.closest('.page')) || pages[0];
-  if (busy) return;
-  if (pg === cur) { const t = el && el !== pg.firstElementChild && !el.classList.contains('hero') ? el : null; t ? t.scrollIntoView({behavior: calm ? 'auto' : 'smooth'}) : scrollTo({top:0, behavior: calm ? 'auto' : 'smooth'}); return; }
-  const prev = cur; cur = pg;
-  if (first || !prev || calm) { pages.forEach(p => p.classList.toggle('on', p === pg)); land(first && !location.hash ? null : el, pg, first); return; }
-  busy = true;
-  const fwd = order.indexOf(pg.dataset.page) > order.indexOf(prev.dataset.page), y = scrollY;
-  if (fwd) {
-    prev.classList.add('turn', 'out'); prev.scrollTop = y;
-    prev.classList.remove('on'); pg.classList.add('on'); scrollTo(0, 0);
-    setTimeout(() => { prev.classList.remove('turn', 'out'); busy = false; land(el, pg); }, 950);
+function mark() {
+  const sh = sheets[at];
+  sheets.forEach((x, i) => x.toggleAttribute('inert', book && i !== at));
+  navLinks.forEach(a => { const i = sheetOf(a.getAttribute('href').slice(1)); i >= 0 && sheets[i].dataset.page === sh.dataset.page ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
+  pgNum.innerHTML = `<b>${String(at + 1).padStart(2, '0')}</b> / ${sheets.length}`;
+  pgPrev.disabled = at === 0; pgNext.disabled = at === sheets.length - 1;
+  nav.classList.toggle('on', at > 0);
+  const id = sh.querySelector('[id]')?.id;
+  try { history.replaceState(null, '', !id || id === 'top' ? location.pathname : '#' + id); } catch (_) {}
+}
+function show(i, focus) {
+  sheets.forEach((x, k) => x.classList.toggle('on', k === i)); at = i; fit(sheets[i]); mark();
+  sheets[i].querySelectorAll('.reveal').forEach(el => { el.classList.remove('pre'); el.classList.add('in'); });
+  if (focus) { const h = sheets[i].querySelector('h2, h1'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({preventScroll:true}); } }
+}
+function turn(i, focus) {
+  i = Math.max(0, Math.min(sheets.length - 1, i));
+  if (!book || busy || i === at) return;
+  if (hint) hint.classList.add('gone');
+  if (calm) { show(i, focus); return; }
+  busy = true; const from = sheets[at], to = sheets[i];
+  to.querySelectorAll('.reveal').forEach(el => { el.classList.remove('pre'); el.classList.add('in'); });
+  if (i > at) {
+    from.classList.add('turn', 'out'); from.classList.remove('on'); to.classList.add('on'); at = i; fit(to); mark();
+    setTimeout(() => { from.classList.remove('turn', 'out'); busy = false; show(i, focus); }, 900);
   } else {
-    pg.classList.add('turn', 'in'); pg.scrollTop = 0;
-    setTimeout(() => { pg.classList.remove('turn', 'in'); prev.classList.remove('on'); pg.classList.add('on'); busy = false; land(el, pg); }, 950);
+    to.classList.add('turn', 'in'); fit(to); at = i; mark();
+    setTimeout(() => { to.classList.remove('turn', 'in'); busy = false; show(i, focus); }, 900);
+  }
+}
+function setBook(on) {
+  book = on; document.documentElement.classList.toggle('bookmode', on);
+  if (on) { const i = sheetOf(location.hash.slice(1)); show(i >= 0 ? i : 0); }
+  else {
+    sheets.forEach(x => { x.classList.remove('on', 'turn', 'in', 'out'); x.removeAttribute('inert'); x.querySelectorAll('.wrap').forEach(w => w.style.zoom = ''); });
+    navLinks.forEach(a => a.removeAttribute('aria-current')); onScroll();
   }
 }
 document.addEventListener('click', e => {
   const a = e.target.closest('a[href^="#"]'); if (!a) return;
   const h = a.getAttribute('href'); if (h === '#main' || h === '#') return;
-  if (!document.getElementById(h.slice(1))) return;
-  e.preventDefault(); setMenu(false);
-  if (location.hash !== h) { try { history.pushState(null, '', h); } catch (_) {} }
-  go(h);
+  setMenu(false);
+  if (!book) return;
+  const i = sheetOf(h.slice(1)); if (i < 0) return;
+  e.preventDefault(); turn(i, true);
 });
-addEventListener('popstate', () => go(location.hash));
-addEventListener('hashchange', () => go(location.hash));
-go(location.hash, true);
+pgPrev.addEventListener('click', () => turn(at - 1)); pgNext.addEventListener('click', () => turn(at + 1));
+let acc = 0, accT = 0, lock = 0;
+addEventListener('wheel', e => {
+  if (!book) return; e.preventDefault();
+  if (busy || Date.now() < lock) { acc = 0; return; }
+  acc += Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+  clearTimeout(accT); accT = setTimeout(() => acc = 0, 200);
+  if (Math.abs(acc) > 40) { const d = acc > 0 ? 1 : -1; acc = 0; lock = Date.now() + 1300; turn(at + d); }
+}, {passive:false});
+addEventListener('keydown', e => {
+  if (!book || e.altKey || e.ctrlKey || e.metaKey) return;
+  const tag = (e.target.tagName || '').toLowerCase(); if (tag === 'input' || tag === 'textarea') return;
+  const k = e.key;
+  if (k === 'ArrowDown' || k === 'PageDown' || k === 'ArrowRight' || (k === ' ' && tag !== 'button' && tag !== 'a')) { e.preventDefault(); turn(at + 1); }
+  else if (k === 'ArrowUp' || k === 'PageUp' || k === 'ArrowLeft') { e.preventDefault(); turn(at - 1); }
+  else if (k === 'Home') { e.preventDefault(); turn(0); } else if (k === 'End') { e.preventDefault(); turn(sheets.length - 1); }
+});
+let ty = null, tx = 0;
+addEventListener('touchstart', e => { if (book) { ty = e.touches[0].clientY; tx = e.touches[0].clientX; } }, {passive:true});
+addEventListener('touchend', e => { if (!book || ty === null) return; const dy = ty - e.changedTouches[0].clientY, dx = tx - e.changedTouches[0].clientX; const d = Math.abs(dy) > Math.abs(dx) ? dy : dx; if (Math.abs(d) > 50) turn(at + (d > 0 ? 1 : -1)); ty = null; }, {passive:true});
+addEventListener('resize', () => { if (book) fit(sheets[at]); });
+addEventListener('hashchange', () => { if (!book) return; const i = sheetOf(location.hash.slice(1)); if (i >= 0 && i !== at) turn(i); });
+bookQ.addEventListener('change', e => setBook(e.matches));
+setBook(bookQ.matches);
 
 /* reveal */
 if (!calm && 'IntersectionObserver' in window) {
