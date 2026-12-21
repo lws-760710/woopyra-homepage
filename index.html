@@ -306,6 +306,46 @@ footer .copy{margin-top:20px;font:500 13px var(--en);color:#7880A8}
 .honest ol li{counter-increment:k}.honest ol li::before{content:counter(k);position:absolute;left:0;top:2px;width:17px;height:17px;border-radius:50%;background:var(--fire);color:var(--night);font:700 11px/17px var(--en);text-align:center}
 @media (max-width:1080px){.honest{grid-template-columns:1fr}}
 
+/* structure */
+.tree{margin-top:56px}
+.tree .mainbox{position:relative;padding:36px 40px;border-radius:26px;background:radial-gradient(80% 120% at 90% 0%,rgba(255,122,26,.22),transparent 60%),linear-gradient(135deg,rgba(45,80,230,.35),rgba(28,47,140,.2));border:1px solid rgba(255,193,92,.45);box-shadow:0 30px 80px -30px rgba(255,61,46,.45)}
+.tagm{font:700 13px var(--en);letter-spacing:.14em;color:var(--glow)}
+.tree .mainbox h3{font-size:clamp(30px,3.4vw,44px);margin:10px 0 6px;background:var(--fire);-webkit-background-clip:text;background-clip:text;color:transparent;width:fit-content}
+.tree .mainbox>p{color:#DCE1FF;margin:0}
+.first{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:22px;padding:16px 20px;border-radius:14px;background:rgba(7,11,36,.55);border:1px solid var(--line)}
+.first b{font:700 22px var(--en);color:#9FD8FF}.first span{color:var(--mute);font-size:15px;margin-right:auto}
+.stem{width:2px;height:44px;margin:0 auto;background:linear-gradient(var(--glow),var(--sky))}
+.subl{text-align:center;font:700 13px var(--en);letter-spacing:.12em;color:var(--sky);margin:0 0 18px}
+.wings{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.wing{padding:24px;border-radius:18px;border:1px solid var(--line);background:rgba(28,47,140,.18);display:flex;flex-direction:column}
+.wing .en{font:700 12px var(--en);letter-spacing:.12em;color:var(--sky)}
+.wing h3{font-size:21px;margin:6px 0 14px}
+.wing dl,.prj dl{margin:0;display:grid;gap:2px}
+.wing dt,.prj dt{font:700 12.5px var(--kr);color:#7C86B5;margin-top:8px}
+.wing dd,.prj dd{margin:0;font-size:15px;color:#DCE1FF}
+.wing .go{margin-top:auto;padding-top:16px}
+/* projects */
+.legend{list-style:none;padding:0;margin:36px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.legend li{font:500 14px var(--kr);color:var(--mute);padding:6px 14px 6px 8px;border-radius:999px;border:1px solid var(--line)}
+.legend b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgba(126,150,255,.2);color:#DCE1FF;font:700 11px var(--en);margin-right:8px}
+.pboard{display:grid;gap:12px;margin-top:22px}
+.prj{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.6fr) minmax(0,1.3fr);gap:24px;align-items:center;padding:22px 26px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.025)}
+.prj.key{border-color:rgba(255,193,92,.45);background:linear-gradient(90deg,rgba(255,122,26,.1),rgba(255,255,255,.02))}
+.pn small{font:700 12.5px var(--kr);color:var(--sky)}.prj.key .pn small{color:var(--glow)}
+.pn h3{font-size:19px;margin:2px 0 0}
+.ptrack{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(5,1fr);position:relative}
+.ptrack::before{content:"";position:absolute;left:10%;right:10%;top:7px;height:2px;background:rgba(126,150,255,.2)}
+.ptrack li{position:relative;text-align:center}
+.ptrack li::before{content:"";display:block;width:16px;height:16px;margin:0 auto 8px;border-radius:50%;background:var(--night);border:2px solid rgba(126,150,255,.35);position:relative}
+.ptrack li.on::before{background:var(--sky);border-color:var(--sky)}
+.ptrack li.cur::before{background:var(--ember);border-color:var(--glow);box-shadow:0 0 0 5px rgba(255,122,26,.18),0 0 16px var(--ember)}
+.ptrack span{font:500 13px var(--kr);color:#6F79A8}
+.ptrack li.on span{color:var(--mute)}.ptrack li.cur span{color:var(--glow);font-weight:700}
+.prj dl{grid-template-columns:auto 1fr;column-gap:12px;align-items:baseline}
+.prj dt{margin-top:0}
+@media (max-width:1080px){.wings{grid-template-columns:1fr 1fr}.prj{grid-template-columns:1fr;gap:16px}}
+@media (max-width:560px){.wings{grid-template-columns:1fr}.tree .mainbox{padding:26px 22px}.ptrack span{font-size:11.5px}}
+
 /* responsive */
 @media (max-width:1080px){
   .grid4,.mgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -341,8 +381,9 @@ footer .copy{margin-top:20px;font:500 13px var(--en);color:#7880A8}
     <button class="menu" id="menu" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="navlist"><i></i><i></i><i></i></button>
     <ul id="navlist">
       <li><a href="#lumi">LUMI</a></li>
+      <li><a href="#biz">사업 구조</a></li>
+      <li><a href="#projects">프로젝트</a></li>
       <li><a href="#media">미디어</a></li>
-      <li><a href="#biz">사업 영역</a></li>
       <li><a href="#vision">비전</a></li>
       <li><a href="#about">회사 소개</a></li>
       <li><a href="#news">소식</a></li>
@@ -440,6 +481,40 @@ footer .copy{margin-top:20px;font:500 13px var(--en);color:#7880A8}
   </div>
 </section>
 
+
+
+
+
+<section class="band biz" id="biz" aria-labelledby="h-biz">
+  <div class="wrap">
+    <p class="eyebrow">Structure</p>
+    <h2 id="h-biz">하나의 핵심,<br>네 개의 날개</h2>
+    <p class="lead">우피라의 중심은 하나, 독자 통합 AI입니다. 미디어·출판·앱·마케팅은 그 AI를 키우기 위한 수단이자 수익원입니다. 사업이 수익과 데이터를 만들고, 그것이 다시 AI를 키웁니다.</p>
+    <div class="tree">
+      <div class="mainbox reveal">
+        <span class="tagm">MAIN · 핵심 사업</span>
+        <h3>독자 통합 AI</h3>
+        <p>우피라가 끝내 완성하려는 단 하나의 목표입니다.</p>
+        <div class="first"><b>LUMI</b><span>첫 번째 모습 · AI 금융 시스템 · 모의 운영 중</span><a class="go" href="#lumi">LUMI 보기 →</a></div>
+      </div>
+      <div class="stem" aria-hidden="true"></div>
+      <p class="subl">SUB · 보조 사업 — 수단이자 수익원</p>
+      <ul class="wings"><li class="wing reveal" style="--d:0.00s"><span class="en">Media</span><h3>미디어</h3><dl><dt>LUMI에서 받는 것</dt><dd>LUMI의 운영 기록과 데이터</dd><dt>LUMI에 돌려주는 것</dt><dd>구독자와 광고 수익, 사람들의 반응</dd></dl><a class="go" href="#media">자세히 →</a></li><li class="wing reveal" style="--d:0.08s"><span class="en">Publishing</span><h3>출판 · 아이보라</h3><dl><dt>LUMI에서 받는 것</dt><dd>AI 조사·집필 도구</dd><dt>LUMI에 돌려주는 것</dt><dd>판매 수익과 콘텐츠 자산</dd></dl><a class="go" href="#books">자세히 →</a></li><li class="wing reveal" style="--d:0.16s"><span class="en">Apps</span><h3>앱</h3><dl><dt>LUMI에서 받는 것</dt><dd>LUMI에서 다듬은 AI 기술</dd><dt>LUMI에 돌려주는 것</dt><dd>사용자와 앱 수익, 사용 데이터</dd></dl><a class="go" href="#game">자세히 →</a></li><li class="wing reveal" style="--d:0.24s"><span class="en">Marketing</span><h3>마케팅</h3><dl><dt>LUMI에서 받는 것</dt><dd>미디어·출판 운영 경험</dd><dt>LUMI에 돌려주는 것</dt><dd>수익과 브랜드 인지도</dd></dl></li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="band projects" id="projects" aria-labelledby="h-projects">
+  <div class="wrap">
+    <p class="eyebrow">Projects</p>
+    <h2 id="h-projects">작은 프로젝트로 나누어,<br>하나씩 완성합니다</h2>
+    <p class="lead">각 사업은 작은 프로젝트 단위로 움직입니다. 모든 프로젝트는 같은 다섯 단계를 거치고, 단계마다 결과를 확인한 뒤에야 다음으로 넘어갑니다.</p>
+    <ol class="legend" aria-label="프로젝트 단계"><li><b>1</b>기획</li><li><b>2</b>개발</li><li><b>3</b>검증</li><li><b>4</b>출시</li><li><b>5</b>운영</li></ol>
+    <ul class="pboard"><li class="prj key reveal"><div class="pn"><small>코어 AI</small><h3>LUMI AI 금융 시스템</h3></div><ol class="ptrack" aria-label="진행 단계: 검증"><li class="on"><span>기획</span></li><li class="on"><span>개발</span></li><li class="cur"><span>검증</span></li><li class=""><span>출시</span></li><li class=""><span>운영</span></li></ol><dl><dt>지금</dt><dd>모의 운영으로 검증 중</dd><dt>다음 목표</dt><dd>실거래 전 4단계 점검</dd></dl></li><li class="prj  reveal"><div class="pn"><small>미디어</small><h3>24시간 라이브</h3></div><ol class="ptrack" aria-label="진행 단계: 기획"><li class="cur"><span>기획</span></li><li class=""><span>개발</span></li><li class=""><span>검증</span></li><li class=""><span>출시</span></li><li class=""><span>운영</span></li></ol><dl><dt>지금</dt><dd>방송 구성 기획</dd><dt>다음 목표</dt><dd>방송용 공개 화면 제작</dd></dl></li><li class="prj  reveal"><div class="pn"><small>미디어</small><h3>유튜브 · 블로그 · 카페</h3></div><ol class="ptrack" aria-label="진행 단계: 개발"><li class="on"><span>기획</span></li><li class="cur"><span>개발</span></li><li class=""><span>검증</span></li><li class=""><span>출시</span></li><li class=""><span>운영</span></li></ol><dl><dt>지금</dt><dd>채널과 첫 콘텐츠 준비</dd><dt>다음 목표</dt><dd>채널 개설, 첫 콘텐츠 공개</dd></dl></li><li class="prj  reveal"><div class="pn"><small>미디어</small><h3>통합 · 분야별 뉴스레터</h3></div><ol class="ptrack" aria-label="진행 단계: 기획"><li class="cur"><span>기획</span></li><li class=""><span>개발</span></li><li class=""><span>검증</span></li><li class=""><span>출시</span></li><li class=""><span>운영</span></li></ol><dl><dt>지금</dt><dd>뉴스 교차 확인 방식 설계</dd><dt>다음 목표</dt><dd>교차 확인 체계 완성 후 오픈</dd></dl></li><li class="prj  reveal"><div class="pn"><small>출판</small><h3>첫 책</h3></div><ol class="ptrack" aria-label="진행 단계: 운영"><li class="on"><span>기획</span></li><li class="on"><span>개발</span></li><li class="on"><span>검증</span></li><li class="on"><span>출시</span></li><li class="cur"><span>운영</span></li></ol><dl><dt>지금</dt><dd>출간 완료</dd><dt>다음 목표</dt><dd>독자 반응 반영, 다음 책 기획</dd></dl></li><li class="prj  reveal"><div class="pn"><small>출판</small><h3>30일 따라 하는 실습 키트</h3></div><ol class="ptrack" aria-label="진행 단계: 검증"><li class="on"><span>기획</span></li><li class="on"><span>개발</span></li><li class="cur"><span>검증</span></li><li class=""><span>출시</span></li><li class=""><span>운영</span></li></ol><dl><dt>지금</dt><dd>구성 점검</dd><dt>다음 목표</dt><dd>포스타입 판매 시작</dd></dl></li><li class="prj  reveal"><div class="pn"><small>앱</small><h3>흑백스톤: 오목 & 리버시</h3></div><ol class="ptrack" aria-label="진행 단계: 개발"><li class="on"><span>기획</span></li><li class="cur"><span>개발</span></li><li class=""><span>검증</span></li><li class=""><span>출시</span></li><li class=""><span>운영</span></li></ol><dl><dt>지금</dt><dd>게임 엔진과 AI 상대 개발</dd><dt>다음 목표</dt><dd>모바일·웹 출시</dd></dl></li><li class="prj  reveal"><div class="pn"><small>마케팅</small><h3>마케팅</h3></div><ol class="ptrack" aria-label="진행 단계: 기획"><li class="cur"><span>기획</span></li><li class=""><span>개발</span></li><li class=""><span>검증</span></li><li class=""><span>출시</span></li><li class=""><span>운영</span></li></ol><dl><dt>지금</dt><dd>운영 경험 정리</dd><dt>다음 목표</dt><dd>미디어·출판 운영 후 본격 시작</dd></dl></li></ul>
+    <p class="disc">2026년 12월 기준입니다. 진행 상황이 바뀌면 이 표를 함께 고칩니다.</p>
+  </div>
+</section>
+
 <section class="band media" id="media" aria-labelledby="h-media">
   <div class="wrap">
     <p class="eyebrow">New Media · 준비 중</p>
@@ -462,23 +537,6 @@ footer .copy{margin-top:20px;font:500 13px var(--en);color:#7880A8}
       <li><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg></div><div><h3>분야별 뉴스레터</h3><p>필요한 시장만 골라 받아 볼 수 있습니다.</p></div></li>
     </ul>
     <p class="disc">공개 콘텐츠는 연구·교육과 일반 금융정보 제공을 목적으로 하며, 특정 종목의 매수·매도를 권유하지 않습니다.</p>
-  </div>
-</section>
-
-<section class="band biz" id="biz" aria-labelledby="h-biz">
-  <div class="wrap">
-    <p class="eyebrow">Business</p>
-    <h2 id="h-biz">하나의 플랫폼, 네 개의 길</h2>
-    <p class="lead">네 사업은 LUMI에서 뻗어 나온 길이자, 우리만의 AI를 키우는 수단입니다. 사업이 수익과 데이터를 만들고, 그 수익과 데이터가 다시 AI를 키웁니다.</p>
-    <ul class="wheel reveal" aria-label="우피라의 선순환">
-      <li>네 개의 사업</li><li class="ar" aria-hidden="true">→</li><li>수익과 데이터</li><li class="ar" aria-hidden="true">→</li><li class="ai">독자 통합 AI</li><li class="ar" aria-hidden="true">→</li><li>더 나은 서비스</li>
-    </ul>
-    <ul class="grid4">
-      <li class="card reveal"><span class="en">Media</span><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/></svg></div><h3>미디어</h3><p>라이브, 유튜브, 블로그, 카페에서 LUMI의 운영 과정과 AI 활용법을 누구나 이해할 수 있게 공개합니다.</p><span class="pill prep">준비 중</span><a class="go" href="#media">채널 보기 →</a></li>
-      <li class="card reveal" style="--d:.08s"><span class="en">Publishing</span><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 7h6"/></svg></div><h3>출판</h3><p>사람이 기획하고 AI가 조사와 빈틈을 채워 책을 완성합니다. 출판 브랜드 아이보라.</p><span class="pill run">첫 책 출간</span><a class="go" href="#books">첫 책 보기 →</a></li>
-      <li class="card reveal" style="--d:.16s"><span class="en">Marketing</span><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11v2a2 2 0 0 0 2 2h1l4 4V5L6 9H5a2 2 0 0 0-2 2z"/><path d="M14 8a5 5 0 0 1 0 8M17 5a9 9 0 0 1 0 14"/></svg></div><h3>마케팅</h3><p>미디어와 출판을 직접 운영하며 얻은 경험으로, 브랜드가 알맞은 사람에게 닿도록 돕습니다.</p><span class="pill prep">준비 중</span></li>
-      <li class="card reveal" style="--d:.24s"><span class="en">Apps</span><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 10l-2 2 2 2M15 10l2 2-2 2M13 9l-2 6"/></svg></div><h3>앱</h3><p>플랫폼에서 쌓은 AI 기술을 오목·리버시 게임처럼 일상에서 쓰는 앱과 서비스로 만듭니다.</p><span class="pill dev">개발 중</span><a class="go" href="#game">게임 보기 →</a></li>
-    </ul>
   </div>
 </section>
 
