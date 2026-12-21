@@ -297,6 +297,15 @@ footer .copy{margin-top:20px;font:500 13px var(--en);color:#7880A8}
 @media (max-width:1080px){.cbody{grid-template-columns:1fr}.cpane+.cpane{border-left:0;border-top:1px solid var(--line)}}
 @media (max-width:560px){.pipe{grid-template-columns:1fr 1fr}.pipe li:nth-child(2)::after{display:none}.nums,.agents{grid-template-columns:1fr 1fr}.cpane{padding:20px 16px}}
 
+.honest{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
+.honest>div{padding:24px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.025)}
+.honest ul,.honest ol{margin:0;padding:0;display:grid;gap:10px;font-size:15px;color:#D7DCF5;list-style:none;counter-reset:k}
+.honest li{position:relative;padding-left:24px}
+.honest ul li::before{content:"✓";position:absolute;left:0;color:#3DDC84;font-weight:700}
+.honest ul.no li::before{content:"✕";color:#FF7A6B}
+.honest ol li{counter-increment:k}.honest ol li::before{content:counter(k);position:absolute;left:0;top:2px;width:17px;height:17px;border-radius:50%;background:var(--fire);color:var(--night);font:700 11px/17px var(--en);text-align:center}
+@media (max-width:1080px){.honest{grid-template-columns:1fr}}
+
 /* responsive */
 @media (max-width:1080px){
   .grid4,.mgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -403,13 +412,13 @@ footer .copy{margin-top:20px;font:500 13px var(--en);color:#7880A8}
       <div class="cbody">
         <div class="cpane">
           <p class="ch">운영 파이프라인</p>
-          <ol class="pipe"><li><b>수집</b><span>시세·뉴스·공시·재무</span></li><li><b>처리</b><span>특성 계산·품질 검사</span></li><li><b>판단</b><span>AI 에이전트 합의</span></li><li><b>실행</b><span>모의 운영 · 사람 승인</span></li></ol>
+          <ol class="pipe"><li><b>수집</b><span>시세·뉴스·공시·재무</span></li><li><b>처리</b><span>특성 계산·품질 검사</span></li><li><b>판단</b><span>AI 에이전트 합의</span></li><li><b>모의 실행</b><span>실주문 잠금 · 사람 승인</span></li></ol>
           <p class="ch">데이터 규모</p>
           <ul class="nums">
             <li><b>10,738</b><span>수집 종목<br>국내 2,934 · 미국 7,483 · 코인 321</span></li>
             <li><b>36만+</b><span>누적 뉴스</span></li>
             <li><b>31만+</b><span>기업 데이터</span></li>
-            <li><b>1,371</b><span>전략 생성·검증 시도</span></li>
+            <li><b>1,371</b><span>전략 생성 시도<br>등록 257개</span></li>
             <li><b>25</b><span>연결된 데이터·AI API</span></li>
             <li><b>32TB</b><span>전용 데이터 저장소</span></li>
           </ul>
@@ -422,7 +431,12 @@ footer .copy{margin-top:20px;font:500 13px var(--en);color:#7880A8}
         </div>
       </div>
     </div>
-    <p class="disc">실제 운영 콘솔을 단순화해 보여 드리는 화면입니다. 수치는 2026년 12월 기준이며, 운영 성과나 수익률은 공개하지 않습니다.</p>
+    <p class="disc">실제 운영 콘솔을 단순화해 보여 드리는 화면입니다. 수치는 2026년 12월 22일 기준이며, 운영 성과나 수익률은 공개하지 않습니다.</p>
+    <div class="honest reveal">
+      <div><p class="ch">LUMI가 지금 하는 일</p><ul><li>국내 주식·미국 주식·국내 코인 데이터를 24시간 수집하고 품질을 검사합니다.</li><li>AI 에이전트들이 시장을 분석하고, 모든 판단과 근거를 기록합니다.</li><li>전략을 만들고 모의 운영으로 검증하며, 기준에 못 미치면 폐기합니다.</li></ul></div>
+      <div><p class="ch">아직 하지 않는 일</p><ul class="no"><li>실제 주문 · 실주문 기능은 잠겨 있습니다.</li><li>수익률 공개 · 검증이 끝나기 전에는 숫자로 홍보하지 않습니다.</li><li>개별 종목 추천 · 누구에게도 매수·매도를 권하지 않습니다.</li></ul></div>
+      <div><p class="ch">실거래 전에 반드시 거칠 단계</p><ol><li>모의 손익과 체결 기록 대사</li><li>수수료·슬리피지를 반영한 전략 재검증</li><li>시세 이상·연결 끊김 시 주문 자동 차단 시험</li><li>법률·인허가 검토 후 제한된 규모로 전환</li></ol></div>
+    </div>
   </div>
 </section>
 
