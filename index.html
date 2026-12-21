@@ -371,6 +371,11 @@ footer .copy{margin-top:20px;font:500 13px var(--en);color:#7880A8}
 @media (max-width:1080px){.layers{grid-template-columns:1fr}.bridge{height:64px}.bridge::before{left:50%;right:auto;top:0;bottom:0;width:2px;height:auto;background:linear-gradient(var(--sky),var(--glow))}.why{grid-template-columns:1fr}}
 @media (max-width:560px){.nodes{grid-template-columns:1fr 1fr}.layer{padding:22px 18px}}
 
+.track.v4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.stage .hl{color:var(--glow)}
+@media (max-width:1080px){.track.v4{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.track.v4{grid-template-columns:1fr}}
+
 /* responsive */
 @media (max-width:1080px){
   .grid4,.mgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -648,11 +653,12 @@ footer .copy{margin-top:20px;font:500 13px var(--en);color:#7880A8}
   <div class="wrap">
     <p class="eyebrow">Vision</p>
     <h2 id="h-vision">모두의 AI에서,<br>모두의 금융정보시스템으로</h2>
-    <p class="lead">누구나 쓰는 AI에서 출발해, 누구나 이해하고 활용하는 금융정보 시스템으로. 그 끝에서 우피라는 우리만의 독자 AI를 완성합니다.</p>
-    <ol class="track" style="list-style:none;padding:0;margin-block:80px 0">
-      <li class="stage now reveal"><span class="dot"></span><small>지금</small><h3>불을 붙이다</h3><p>첫 책을 출간했고, 흑백스톤을 개발하고 있습니다. LUMI는 모의 운영으로 꼼꼼히 검증하고 있습니다.</p></li>
-      <li class="stage reveal" style="--d:.15s"><span class="dot"></span><small>다음</small><h3>불씨를 넓히다</h3><p>LUMI의 운영 과정을 라이브와 미디어 채널로 공개하고, 같은 불꽃을 품은 동료들과 팀을 이룹니다.</p></li>
-      <li class="stage goal reveal" style="--d:.3s"><span class="dot"></span><small>그다음</small><h3>독자 AI를 완성하다</h3><p>플랫폼에서 쌓은 데이터와 경험으로, 다른 누구의 것도 아닌 우피라만의 통합 AI를 만듭니다.</p></li>
+    <p class="lead">누구나 쓰는 AI에서 출발해, 누구나 이해하고 활용하는 금융정보 시스템으로. 자체 AI로 시스템의 대부분을 스스로 해내고, 끝내 우리만의 종합금융시스템 AI를 완성합니다.</p>
+    <ol class="track v4" style="list-style:none;padding:0;margin-block:80px 0">
+      <li class="stage now reveal"><span class="dot"></span><small>지금</small><h3>불을 붙이다</h3><p>첫 책을 출간했고, 흑백스톤을 개발하고 있습니다. LUMI는 로컬 AI와 초대형 AI를 함께 써서 모의 운영으로 꼼꼼히 검증하고 있습니다.</p></li>
+      <li class="stage reveal" style="--d:.12s"><span class="dot"></span><small>다음</small><h3>불씨를 넓히다</h3><p>LUMI의 운영 과정을 라이브와 미디어 채널로 공개하고, 같은 불꽃을 품은 동료들과 팀을 이룹니다.</p></li>
+      <li class="stage reveal" style="--d:.24s"><span class="dot"></span><small>그다음</small><h3>스스로 서다</h3><p>자체 AI 시스템을 키워 전체 시스템의 <b class="hl">90% 이상</b>을 우리 AI로 해결하고, 외부 AI에 기대는 부분을 최소로 줄입니다.</p></li>
+      <li class="stage goal reveal" style="--d:.36s"><span class="dot"></span><small>최종 목표</small><h3>독자 종합금융시스템 AI</h3><p>쌓아 온 데이터와 기술로, 다른 누구의 것도 아닌 우피라만의 종합금융시스템 AI를 완성합니다.</p></li>
     </ol>
   </div>
 </section>
