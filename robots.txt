@@ -1,3 +1,5 @@
 User-agent: *
 Allow: /
 Sitemap: https://www.woopyra.com/sitemap.xml
+
+#DaumWebMasterTool:66caf73326823890d30d6c95518fd69512bd794e39e31d09e887bc8afd6d34de:ANvGM16H7lreemQleAEgWQ==
