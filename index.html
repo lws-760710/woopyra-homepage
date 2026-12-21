@@ -376,6 +376,28 @@ footer .copy{margin-top:20px;font:500 13px var(--en);color:#7880A8}
 @media (max-width:1080px){.track.v4{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.track.v4{grid-template-columns:1fr}}
 
+/* pages + page-turn */
+.page{display:none;background:var(--night)}
+.page.on{display:block}
+.page.turn{display:block;position:fixed;inset:0;overflow:hidden;z-index:15;transform-origin:left center;backface-visibility:hidden;box-shadow:30px 0 80px rgba(0,0,0,.6)}
+.page.turn.out{animation:turnOut .95s cubic-bezier(.55,.06,.3,1) forwards}
+.page.turn.in{animation:turnIn .95s cubic-bezier(.55,.06,.3,1) forwards}
+@keyframes turnOut{0%{transform:perspective(2200px) rotateY(0);filter:brightness(1)}100%{transform:perspective(2200px) rotateY(-105deg);filter:brightness(.45)}}
+@keyframes turnIn{0%{transform:perspective(2200px) rotateY(-105deg);filter:brightness(.45)}100%{transform:perspective(2200px) rotateY(0);filter:brightness(1)}}
+[tabindex="-1"]:focus{outline:none}
+nav ul a[aria-current="page"]{color:#fff}
+nav ul a[aria-current="page"]::after{transform:scaleX(1)}
+.explore{padding-top:40px}
+.qgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:36px}
+.qgrid a{position:relative;display:block;height:100%;padding:24px 26px;border-radius:18px;border:1px solid var(--line);background:rgba(28,47,140,.18);transition:transform .25s,border-color .25s,background .25s}
+.qgrid a:hover,.qgrid a:focus-visible{transform:translateY(-4px);border-color:rgba(255,193,92,.5);background:rgba(45,80,230,.22)}
+.qgrid small{font:700 12px var(--en);color:var(--ember)}
+.qgrid b{display:block;font-size:22px;margin:4px 0 4px}
+.qgrid span{color:var(--mute);font-size:15px}
+.qgrid i{position:absolute;right:22px;top:22px;font-style:normal;color:var(--sky)}
+@media (max-width:860px){.qgrid{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.qgrid{grid-template-columns:1fr}}
+
 /* responsive */
 @media (max-width:1080px){
   .grid4,.mgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -412,18 +434,19 @@ footer .copy{margin-top:20px;font:500 13px var(--en);color:#7880A8}
     <ul id="navlist">
       <li><a href="#lumi">LUMI</a></li>
       <li><a href="#biz">사업 구조</a></li>
-      <li><a href="#projects">프로젝트</a></li>
       <li><a href="#media">미디어</a></li>
+      <li><a href="#books">출판</a></li>
+      <li><a href="#game">앱</a></li>
       <li><a href="#vision">비전</a></li>
       <li><a href="#about">회사 소개</a></li>
-      <li><a href="#news">소식</a></li>
       <li><a href="#join">문의·채용</a></li>
     </ul>
   </div>
 </nav>
 
 <main id="main" tabindex="-1">
-
+<div class="pages">
+<div class="page" data-page="home">
 <header class="hero" id="top">
   <canvas id="net" aria-hidden="true"></canvas>
   <div class="wrap">
@@ -451,6 +474,15 @@ footer .copy{margin-top:20px;font:500 13px var(--en);color:#7880A8}
   </div>
 </header>
 
+<section class="band explore" id="explore" aria-labelledby="h-explore">
+  <div class="wrap">
+    <p class="eyebrow">Explore</p>
+    <h2 id="h-explore">우피라 둘러보기</h2>
+    <ul class="qgrid"><li><a href="#lumi"><small>01</small><b>LUMI</b><span>AI 금융 시스템 LUMI와 기술의 원천</span><i aria-hidden="true">→</i></a></li><li><a href="#biz"><small>02</small><b>사업 구조</b><span>하나의 핵심, 네 개의 날개와 프로젝트 현황</span><i aria-hidden="true">→</i></a></li><li><a href="#media"><small>03</small><b>미디어</b><span>24시간 라이브와 뉴스, 채널 소식</span><i aria-hidden="true">→</i></a></li><li><a href="#books"><small>04</small><b>출판</b><span>출판 브랜드 아이보라의 첫 책</span><i aria-hidden="true">→</i></a></li><li><a href="#game"><small>05</small><b>앱</b><span>흑백스톤: 오목 & 리버시</span><i aria-hidden="true">→</i></a></li><li><a href="#vision"><small>06</small><b>비전</b><span>독자 종합금융시스템 AI를 향한 길</span><i aria-hidden="true">→</i></a></li></ul>
+  </div>
+</section>
+</div>
+<div class="page" data-page="lumi">
 <section class="band lumi" id="lumi" aria-labelledby="h-lumi">
   <div class="wrap lrow">
     <div>
@@ -540,11 +572,8 @@ footer .copy{margin-top:20px;font:500 13px var(--en);color:#7880A8}
     </div>
   </div>
 </section>
-
-
-
-
-
+</div>
+<div class="page" data-page="biz">
 <section class="band biz" id="biz" aria-labelledby="h-biz">
   <div class="wrap">
     <p class="eyebrow">Structure</p>
@@ -574,7 +603,8 @@ footer .copy{margin-top:20px;font:500 13px var(--en);color:#7880A8}
     <p class="disc">2026년 12월 기준입니다. 진행 상황이 바뀌면 이 표를 함께 고칩니다.</p>
   </div>
 </section>
-
+</div>
+<div class="page" data-page="media">
 <section class="band media" id="media" aria-labelledby="h-media">
   <div class="wrap">
     <p class="eyebrow">New Media · 준비 중</p>
@@ -599,7 +629,8 @@ footer .copy{margin-top:20px;font:500 13px var(--en);color:#7880A8}
     <p class="disc">공개 콘텐츠는 연구·교육과 일반 금융정보 제공을 목적으로 하며, 특정 종목의 매수·매도를 권유하지 않습니다.</p>
   </div>
 </section>
-
+</div>
+<div class="page" data-page="books">
 <section class="band books" id="books" aria-labelledby="h-books">
   <div class="wrap detail">
     <div class="reveal">
@@ -622,7 +653,8 @@ footer .copy{margin-top:20px;font:500 13px var(--en);color:#7880A8}
     </div></div>
   </div>
 </section>
-
+</div>
+<div class="page" data-page="game">
 <section class="band game" id="game" aria-labelledby="h-game">
   <div class="wrap detail">
     <div class="bwrap reveal">
@@ -648,7 +680,8 @@ footer .copy{margin-top:20px;font:500 13px var(--en);color:#7880A8}
     </div>
   </div>
 </section>
-
+</div>
+<div class="page" data-page="vision">
 <section class="band road" id="vision" aria-labelledby="h-vision">
   <div class="wrap">
     <p class="eyebrow">Vision</p>
@@ -662,7 +695,8 @@ footer .copy{margin-top:20px;font:500 13px var(--en);color:#7880A8}
     </ol>
   </div>
 </section>
-
+</div>
+<div class="page" data-page="about">
 <section class="band about" id="about" aria-labelledby="h-about">
   <div class="wrap row">
     <div class="reveal">
@@ -700,14 +734,15 @@ footer .copy{margin-top:20px;font:500 13px var(--en);color:#7880A8}
     <a class="btn fire" href="mailto:contact@woopyra.com">contact@woopyra.com <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </div>
 </section>
-
+</div>
+</div>
 </main>
 
 <footer>
   <div class="wrap">
     <div class="top">
       <a class="logo" href="#top" aria-label="우피라 코어랩스 처음으로"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 655 140" overflow="visible"><g transform="translate(8.7,59.7) scale(0.6290)"><path d="M14,30 L34.8,110 Q40,130 45.2,116.4 L60.8,75.6 Q66,62 71.2,75.6 L86.8,116.4 Q92,130 104,130 H140 A25,25 0 0 0 140,80 H132 A25,25 0 0 1 132,30 H170" fill="none" stroke="#7E96FF" stroke-width="24" stroke-linejoin="round" stroke-linecap="round"/><path d="M177.5,19.7 Q172.0,17.8 169.0,3.6" fill="none" stroke="#C8F04B" stroke-width="3.12" stroke-linecap="round"/><circle cx="169.0" cy="3.6" r="4.42" fill="#C8F04B"></circle><path d="M186.6,18.9 Q193.1,11.1 195.1,-7.1" fill="none" stroke="#C8F04B" stroke-width="3.12" stroke-linecap="round"/><circle cx="195.1" cy="-7.1" r="4.42" fill="#C8F04B"></circle><path d="M193.1,24.1 Q200.9,24.9 212.3,13.1" fill="none" stroke="#C8F04B" stroke-width="3.12" stroke-linecap="round"/><circle cx="212.3" cy="13.1" r="4.42" fill="#C8F04B"></circle><path d="M194.4,32.4 Q194.9,34.8 205.9,34.9" fill="none" stroke="#C8F04B" stroke-width="3.12" stroke-linecap="round"/><circle cx="205.9" cy="34.9" r="4.42" fill="#C8F04B"></circle><circle cx="183.0" cy="30.0" r="9.10" fill="none" stroke="#C8F04B" stroke-width="7.80"/></g><g transform="translate(173.4,80.0) scale(0.6000)" fill="none" stroke="#F6F7FB" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"><path transform="translate(0,0)" d="M0,0 L27,100 L55,32 L83,100 L110,0"/><path transform="translate(136,0)" d="M0,50 A50,50 0 1 0 100,50 A50,50 0 1 0 0,50"/><path transform="translate(262,0)" d="M0,50 A50,50 0 1 0 100,50 A50,50 0 1 0 0,50"/><path transform="translate(388,0)" d="M0,100 V0 H30 A27,27 0 0 1 30,54 H0"/><path transform="translate(472,0)" d="M0,0 L40,52 L80,0"/><path transform="translate(472,0)" d="M40,52 V100"/><path transform="translate(578,0)" d="M0,100 V0 H30 A27,27 0 0 1 30,54 H0"/><path transform="translate(578,0)" d="M28,54 L62,100"/><path transform="translate(666,0)" d="M0,100 L43,0 L86,100"/></g><g transform="translate(175.4,159.2) scale(0.1560)" fill="none" stroke="#F6F7FB" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"><path transform="translate(0,0)" d="M91,21 A50,50 0 1 0 91,79"/><path transform="translate(152,0)" d="M0,50 A50,50 0 1 0 100,50 A50,50 0 1 0 0,50"/><path transform="translate(312,0)" d="M0,100 V0 H30 A27,27 0 0 1 30,54 H0"/><path transform="translate(312,0)" d="M28,54 L62,100"/><path transform="translate(434,0)" d="M58,0 H0 V100 H58"/><path transform="translate(434,0)" d="M0,50 H48"/><path transform="translate(652,0)" d="M0,0 V100 H54"/><path transform="translate(766,0)" d="M0,100 L43,0 L86,100"/><path transform="translate(912,0)" d="M0,100 V0 H28 A25,25 0 0 1 28,50 H0"/><path transform="translate(912,0)" d="M28,50 H32 A25,25 0 0 1 32,100 H0"/><path transform="translate(1030,0)" d="M62,12 C54,2 42,0 32,0 C14,0 3,11 3,26 C3,58 64,42 64,74 C64,90 50,100 32,100 C20,100 7,95 1,84"/></g></svg></a>
-      <ul><li><a href="#lumi">LUMI</a></li><li><a href="#biz">사업 구조</a></li><li><a href="#projects">프로젝트</a></li><li><a href="#media">미디어</a></li><li><a href="#vision">비전</a></li><li><a href="#about">회사 소개</a></li><li><a href="#news">소식</a></li><li><a href="#join">문의·채용</a></li></ul>
+      <ul><li><a href="#lumi">LUMI</a></li><li><a href="#biz">사업 구조</a></li><li><a href="#media">미디어</a></li><li><a href="#books">출판</a></li><li><a href="#game">앱</a></li><li><a href="#vision">비전</a></li><li><a href="#about">회사 소개</a></li><li><a href="#join">문의·채용</a></li></ul>
     </div>
     <p class="info">상호 우피라 코어랩스 · 대표 이우섭 · 사업자등록번호 859-15-02821<br>서울특별시 강남구 강남대로62길 31-10, 104호 · contact@woopyra.com</p>
     <p class="copy">© 2026 WOOPYRA CORE LABS. All rights reserved.</p>
@@ -724,14 +759,51 @@ const nav = document.getElementById('nav'), menu = document.getElementById('menu
 const setMenu = (o, focusBtn) => { nav.classList.toggle('open', o); menu.setAttribute('aria-expanded', o); menu.setAttribute('aria-label', o ? '메뉴 닫기' : '메뉴 열기'); if (!o && focusBtn) menu.focus(); };
 menu.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
 addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) setMenu(false, true); });
-document.querySelectorAll('nav a[href^="#"], footer a[href^="#"], .card .go, .btns a').forEach(a => a.addEventListener('click', () => {
-  setMenu(false);
-  const t = document.querySelector(a.getAttribute('href'));
-  const h = t && t.querySelector('h2, h1');
-  if (h) { h.setAttribute('tabindex', '-1'); setTimeout(() => h.focus({preventScroll:true}), 400); }
-}));
 const onScroll = () => nav.classList.toggle('on', scrollY > 30);
 addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+
+/* pages: one menu item = one page, turned like a book */
+const pages = [...document.querySelectorAll('.page')], order = pages.map(p => p.dataset.page);
+let cur = null, busy = false;
+const navLinks = [...document.querySelectorAll('#navlist a')];
+function land(el, pg, quiet) {
+  const t = el && el !== pg && pg.firstElementChild !== el && !el.classList.contains('hero') ? el : null;
+  if (t) t.scrollIntoView({block:'start'}); else scrollTo(0, 0);
+  const h = (t || pg).querySelector('h2, h1');
+  if (h && !quiet) { h.setAttribute('tabindex', '-1'); h.focus({preventScroll:true}); }
+  navLinks.forEach(a => { const tg = document.querySelector(a.getAttribute('href')); a.toggleAttribute('aria-current', !!tg && tg.closest('.page') === pg); if (a.hasAttribute('aria-current')) a.setAttribute('aria-current', 'page'); });
+  onScroll();
+}
+function go(hash, first) {
+  const id = (hash || '').slice(1) || 'top';
+  const el = document.getElementById(id), pg = (el && el.closest('.page')) || pages[0];
+  if (busy) return;
+  if (pg === cur) { const t = el && el !== pg.firstElementChild && !el.classList.contains('hero') ? el : null; t ? t.scrollIntoView({behavior: calm ? 'auto' : 'smooth'}) : scrollTo({top:0, behavior: calm ? 'auto' : 'smooth'}); return; }
+  const prev = cur; cur = pg;
+  if (first || !prev || calm) { pages.forEach(p => p.classList.toggle('on', p === pg)); land(first && !location.hash ? null : el, pg, first); return; }
+  busy = true;
+  const fwd = order.indexOf(pg.dataset.page) > order.indexOf(prev.dataset.page), y = scrollY;
+  if (fwd) {
+    prev.classList.add('turn', 'out'); prev.scrollTop = y;
+    prev.classList.remove('on'); pg.classList.add('on'); scrollTo(0, 0);
+    setTimeout(() => { prev.classList.remove('turn', 'out'); busy = false; land(el, pg); }, 950);
+  } else {
+    pg.classList.add('turn', 'in'); pg.scrollTop = 0;
+    setTimeout(() => { pg.classList.remove('turn', 'in'); prev.classList.remove('on'); pg.classList.add('on'); busy = false; land(el, pg); }, 950);
+  }
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]'); if (!a) return;
+  const h = a.getAttribute('href'); if (h === '#main' || h === '#') return;
+  if (!document.getElementById(h.slice(1))) return;
+  e.preventDefault(); setMenu(false);
+  if (location.hash !== h) { try { history.pushState(null, '', h); } catch (_) {} }
+  go(h);
+});
+addEventListener('popstate', () => go(location.hash));
+addEventListener('hashchange', () => go(location.hash));
+go(location.hash, true);
 
 /* reveal */
 if (!calm && 'IntersectionObserver' in window) {
