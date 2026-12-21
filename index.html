@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>우피라 코어랩스 | WOOPYRA CORE LABS</title>
+<meta name="description" content="우피라 코어랩스(WOOPYRA CORE LABS)는 AI를 기반으로 미디어, 출판, 마케팅, 앱·프로그램 개발 사업을 하는 기업입니다.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="우피라 코어랩스">
+<meta property="og:title" content="우피라 코어랩스 | WOOPYRA CORE LABS">
+<meta property="og:description" content="AI를 통해 내일을 밝히는 우피라 코어랩스">
+<meta property="og:url" content="https://www.woopyra.com/">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="canonical" href="https://www.woopyra.com/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --night:#070B24; --deep:#0E1640; --navy:#1C2F8C; --cobalt:#2D50E6; --sky:#7E96FF;
+  --flame:#FF3D2E; --ember:#FF7A1A; --glow:#FFC15C;
+  --ink:#F4F6FF; --mute:#AEB6DA; --line:rgba(126,150,255,.18);
+  --ai:linear-gradient(135deg,#2D50E6,#7E96FF);
+  --fire:linear-gradient(135deg,#FF3D2E,#FF7A1A 60%,#FFC15C);
+  --kr:"Noto Sans KR",system-ui,sans-serif; --en:"Space Grotesk","Noto Sans KR",system-ui,sans-serif;
+}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--night);color:var(--ink);font:17px/1.65 var(--kr);overflow-x:clip;-webkit-font-smoothing:antialiased;word-break:keep-all}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p{margin:0}
+.wrap{width:min(1240px,100% - 2*max(5vw,16px));margin-inline:auto}
+
+/* nav */
+nav{position:fixed;inset:0 0 auto;z-index:20;transition:background .4s,backdrop-filter .4s,border-color .4s;border-bottom:1px solid transparent}
+nav.on{background:rgba(7,11,36,.72);backdrop-filter:blur(14px);border-color:var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:78px}
+nav .logo svg{height:40px;width:auto;display:block}
+nav ul{display:flex;gap:clamp(18px,3vw,44px);list-style:none;margin:0;padding:0;font-weight:500;font-size:16px}
+nav ul a{position:relative;padding:8px 0;color:#DCE1FF}
+nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--fire);transform:scaleX(0);transform-origin:left;transition:transform .35s}
+nav ul a:hover::after{transform:scaleX(1)}
+nav ul a:focus-visible{outline:2px solid var(--glow);outline-offset:4px}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:grid;align-items:center;overflow:hidden;
+  background:radial-gradient(80% 70% at 85% 30%,rgba(45,80,230,.45),transparent 60%),radial-gradient(60% 60% at 70% 95%,rgba(255,61,46,.28),transparent 60%),var(--night)}
+.hero #net{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:40px;align-items:center;padding-top:78px}
+.kicker{display:inline-flex;align-items:center;gap:10px;font:500 15px var(--kr);color:var(--glow);padding:8px 16px;border:1px solid rgba(255,193,92,.35);border-radius:999px;background:rgba(255,122,26,.08)}
+.kicker i{width:8px;height:8px;border-radius:50%;background:var(--fire);box-shadow:0 0 12px var(--ember);animation:pulse 2s infinite}
+.hero h1{font:900 clamp(38px,4.3vw,68px)/1.16 var(--kr);letter-spacing:-.02em;margin:28px 0 26px}
+.hero h1 b{font-weight:900;background:linear-gradient(90deg,#fff,#C9D3FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sub{font-size:clamp(17px,1.5vw,21px);color:var(--mute);max-width:34em}
+.btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:44px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 30px;border-radius:999px;font-weight:700;font-size:17px;transition:transform .25s,box-shadow .25s}
+.btn.fire{background:var(--fire);color:#fff;box-shadow:0 12px 40px -10px rgba(255,61,46,.7)}
+.btn.ghost{border:1px solid rgba(174,182,218,.4);color:#E4E8FF}
+.btn:hover{transform:translateY(-3px)}
+.btn.fire:hover{box-shadow:0 18px 50px -8px rgba(255,122,26,.8)}
+.btn svg{width:18px;height:18px;transition:transform .25s}
+.btn:hover svg{transform:translateX(4px)}
+.orb{position:relative;aspect-ratio:1;width:min(125%,680px);justify-self:end;margin-right:-6%}
+.orb .ring{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(126,150,255,.25)}
+.orb .ring.r2{inset:12%;border-color:rgba(255,122,26,.25);animation:spin 40s linear infinite}
+.orb .ring.r3{inset:24%;border-style:dashed;border-color:rgba(126,150,255,.3);animation:spin 60s linear infinite reverse}
+.orb .ring.r2::before,.orb .ring.r3::before{content:"";position:absolute;top:-6px;left:50%;width:12px;height:12px;border-radius:50%}
+.orb .ring.r2::before{background:var(--ember);box-shadow:0 0 18px var(--ember)}
+.orb .ring.r3::before{background:var(--sky);box-shadow:0 0 18px var(--sky)}
+.orb .core{position:absolute;inset:30%;border-radius:50%;background:radial-gradient(circle at 50% 60%,rgba(255,122,26,.55),rgba(255,61,46,.18) 45%,rgba(45,80,230,.12) 70%,transparent 72%)}
+.orb .flame{position:absolute;left:50%;top:50%;width:34%;translate:-50% -58%;animation:flick 2.6s ease-in-out infinite;transform-origin:50% 100%}
+.orb .tag{position:absolute;font:700 14px var(--en);letter-spacing:.02em;padding:8px 14px;border-radius:999px;background:rgba(7,11,36,.7);border:1px solid var(--line);backdrop-filter:blur(6px)}
+.orb .tag.t1{left:-2%;top:22%;color:var(--sky)}
+.orb .tag.t2{right:0;bottom:20%;color:var(--glow);border-color:rgba(255,122,26,.35)}
+.scrollcue{position:absolute;left:50%;bottom:28px;translate:-50% 0;font:500 13px var(--en);color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:10px}
+.scrollcue span{width:1px;height:46px;background:linear-gradient(var(--sky),transparent);animation:drop 2s infinite}
+
+/* ticker */
+.ticker{border-block:1px solid var(--line);background:var(--deep);overflow:hidden;white-space:nowrap}
+.ticker div{display:inline-flex;gap:48px;padding:22px 0;animation:slide 38s linear infinite;font:700 clamp(18px,2vw,26px) var(--kr);color:#C9D1F5}
+.ticker em{font-style:normal;color:transparent;-webkit-text-stroke:1px rgba(201,209,245,.55)}
+.ticker i{width:10px;height:10px;border-radius:50%;align-self:center;background:var(--fire)}
+.ticker i.b{background:var(--cobalt)}
+
+/* section shell */
+section.band{padding-block:clamp(90px,10vw,150px)}
+.eyebrow{font:700 15px var(--en);color:var(--ember);display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.eyebrow::before{content:"";width:28px;height:2px;background:var(--fire)}
+.eyebrow.b{color:var(--sky)}.eyebrow.b::before{background:var(--ai)}
+h2{font:900 clamp(32px,3.6vw,52px)/1.2 var(--kr);letter-spacing:-.02em}
+.lead{color:var(--mute);font-size:18px;max-width:40em;margin-top:20px}
+
+/* two energies */
+.duo{display:grid;grid-template-columns:1fr 1fr;min-height:min(100svh,860px)}
+.duo>div{position:relative;padding:clamp(60px,8vw,120px) max(5vw,16px);display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.duo .ai{background:radial-gradient(90% 80% at 20% 10%,#3557F0,transparent 70%),linear-gradient(160deg,#1C2F8C,#0E1640)}
+.duo .fx{background:radial-gradient(90% 80% at 80% 10%,#FF7A1A,transparent 70%),linear-gradient(160deg,#E0281C,#7A1410)}
+.duo .big{position:absolute;top:clamp(40px,6vw,90px);height:clamp(64px,7vw,110px)}
+.duo .ai .big{left:max(5vw,16px)}
+.duo .fx .big{right:max(4vw,16px)}
+.big svg{height:100%;width:auto;overflow:visible}
+.aiw .ln{fill:none;stroke:rgba(255,255,255,.9);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.aiw .sg{fill:none;stroke:#C8D3FF;stroke-width:7;stroke-linecap:round;stroke-dasharray:14 400;animation:spark 3s linear infinite;filter:drop-shadow(0 0 6px #7E96FF)}
+@keyframes spark{from{stroke-dashoffset:414}to{stroke-dashoffset:0}}
+.aiw .lk{fill:none;stroke:#7E96FF;stroke-width:2;stroke-dasharray:3 6;animation:flow 1.2s linear infinite}
+.aiw circle{fill:#C8D3FF}
+.aiw circle.p{animation:node 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.aiw circle.p:nth-of-type(2n){animation-delay:.6s}.aiw circle.p:nth-of-type(3n){animation-delay:1.2s}
+@keyframes aidraw{0%,8%{stroke-dashoffset:300}35%,100%{stroke-dashoffset:0}}
+@keyframes flow{to{stroke-dashoffset:-9}}
+@keyframes node{50%{transform:scale(1.6);opacity:.6}}
+.pw{display:flex;align-items:center;gap:.18em;height:100%;font:italic 700 clamp(52px,5.6vw,88px)/1 var(--en);letter-spacing:-.03em}
+.pw b{background:linear-gradient(0deg,rgba(110,8,0,.55),#FF7A1A 45%,#FFC15C 70%,rgba(255,240,210,.9));background-size:100% 220%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:burn 2.6s ease-in-out infinite alternate;filter:drop-shadow(0 0 18px rgba(255,90,20,.35))}
+.pw svg{height:.95em;animation:flick 1.6s ease-in-out infinite alternate;transform-origin:50% 100%}
+@keyframes burn{to{background-position:0 100%}}
+@keyframes flick{50%{transform:scaleY(1.08) skewX(-3deg)}100%{transform:scaleY(.96) skewX(2deg)}}
+.duo h3{font:900 clamp(28px,3vw,44px)/1.2 var(--kr);margin-bottom:14px}
+.duo p{color:rgba(255,255,255,.82);max-width:26em}
+.duo .sw{display:flex;gap:10px;margin-top:28px}
+.duo .sw span{display:grid;place-items:end start;width:84px;height:84px;border-radius:16px;padding:8px;font:500 12px/1.2 var(--en);color:rgba(255,255,255,.9);border:1px solid rgba(255,255,255,.25)}
+.duo-wrap .mid{position:absolute;left:50%;top:50%;translate:-50% -50%;z-index:2;width:clamp(110px,12vw,170px);aspect-ratio:1;border-radius:50%;background:var(--night);display:grid;place-items:center;box-shadow:0 0 0 10px rgba(7,11,36,.4),0 20px 60px rgba(0,0,0,.5)}
+.duo-wrap .mid svg{width:62%;height:auto}
+.duo-wrap{position:relative}
+
+/* business */
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:64px}
+.card{position:relative;padding:34px 30px 32px;border-radius:24px;background:linear-gradient(180deg,rgba(28,47,140,.45),rgba(14,22,64,.6));border:1px solid var(--line);transition:transform .4s cubic-bezier(.2,.8,.2,1),border-color .4s,box-shadow .4s;overflow:hidden;display:flex;flex-direction:column;min-height:400px}
+.card::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:var(--fire);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .4s}
+.card::after{content:"";position:absolute;width:260px;height:260px;right:-90px;bottom:-110px;border-radius:50%;background:radial-gradient(circle,rgba(255,122,26,.35),transparent 65%);opacity:0;transition:opacity .4s}
+.card:hover{transform:translateY(-10px);box-shadow:0 30px 60px -20px rgba(255,61,46,.35)}
+.card:hover::before,.card:hover::after{opacity:1}
+.card .ico{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;background:var(--ai);box-shadow:0 12px 30px -8px rgba(45,80,230,.8);transition:background .4s,box-shadow .4s}
+.card:hover .ico{background:var(--fire);box-shadow:0 12px 30px -8px rgba(255,61,46,.8)}
+.card .ico svg{width:30px;height:30px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card h3{font:900 26px/1.3 var(--kr);margin:34px 0 12px}
+.card p{color:var(--mute);font-size:16px;flex:1}
+.card .st{align-self:flex-start;margin-top:26px;font:700 13px var(--kr);padding:7px 14px;border-radius:999px;border:1px solid}
+.st.run{color:var(--glow);border-color:rgba(255,193,92,.45);background:rgba(255,122,26,.1)}
+.st.dev{color:#9FB2FF;border-color:rgba(126,150,255,.45);background:rgba(45,80,230,.15)}
+.st.prep{color:var(--mute);border-color:rgba(174,182,218,.35)}
+.card .en{position:absolute;top:30px;right:28px;font:700 13px var(--en);color:rgba(174,182,218,.55)}
+
+/* how */
+.how{background:linear-gradient(180deg,var(--night),var(--deep))}
+.how .row{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(40px,6vw,100px);align-items:start}
+.steps{display:grid;gap:18px}
+.step{display:grid;grid-template-columns:72px minmax(0,1fr);gap:24px;align-items:start;padding:30px;border-radius:22px;border:1px solid var(--line);background:rgba(28,47,140,.18);transition:background .35s,border-color .35s}
+.step:hover{background:rgba(255,61,46,.08);border-color:rgba(255,122,26,.4)}
+.step .ic{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(126,150,255,.35)}
+.step .ic svg{width:30px;height:30px;stroke:var(--sky);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.step:hover .ic svg{stroke:var(--ember)}
+.step h3{font:700 22px/1.4 var(--kr);margin-bottom:6px}
+.step p{color:var(--mute);font-size:16px}
+
+/* roadmap */
+.road{position:relative;overflow:hidden;background:radial-gradient(60% 80% at 100% 0%,rgba(255,61,46,.22),transparent 60%),radial-gradient(50% 70% at 0% 100%,rgba(45,80,230,.35),transparent 60%),var(--deep)}
+.track{position:relative;margin-top:90px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}
+.track .line{position:absolute;left:0;right:0;top:15px;height:3px;background:rgba(126,150,255,.2);border-radius:3px}
+.track .line i{position:absolute;inset:0;background:linear-gradient(90deg,var(--cobalt),var(--ember),var(--glow));border-radius:3px;transform:scaleX(var(--p,0));transform-origin:left;transition:transform 1.8s cubic-bezier(.2,.8,.2,1)}
+.stage{position:relative;padding-top:64px}
+.stage .dot{position:absolute;top:0;left:0;width:33px;height:33px;border-radius:50%;background:var(--night);border:3px solid var(--sky);display:grid;place-items:center}
+.stage .dot::after{content:"";width:11px;height:11px;border-radius:50%;background:var(--sky)}
+.stage.now .dot{border-color:var(--ember);box-shadow:0 0 0 8px rgba(255,122,26,.15),0 0 30px var(--ember)}
+.stage.now .dot::after{background:var(--glow)}
+.stage small{font:700 14px var(--kr);color:var(--ember)}
+.stage h3{font:900 clamp(26px,2.4vw,34px)/1.3 var(--kr);margin:10px 0 14px}
+.stage p{color:var(--mute);font-size:16px;max-width:22em}
+
+/* news */
+.news .head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.more{font-weight:700;color:var(--sky);display:inline-flex;gap:8px;align-items:center;min-height:44px}
+.more:hover{color:var(--glow)}
+.list{margin-top:48px;border-top:1px solid var(--line)}
+.list a{display:grid;grid-template-columns:140px minmax(0,1fr) 40px;gap:24px;align-items:center;padding:30px 8px;border-bottom:1px solid var(--line);transition:background .3s,padding .3s}
+.list a:hover{background:rgba(45,80,230,.12);padding-inline:20px}
+.list time{font:500 16px var(--en);color:var(--mute)}
+.list span{font:700 20px/1.4 var(--kr)}
+.list svg{width:22px;height:22px;stroke:var(--mute);fill:none;stroke-width:2;transition:stroke .3s,transform .3s}
+.list a:hover svg{stroke:var(--ember);transform:translateX(6px)}
+.note{margin-top:16px;font-size:13px;color:#7F88B3}
+
+/* cta */
+.cta{position:relative;overflow:hidden;background:var(--fire);color:#fff;text-align:center}
+.cta::before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent,rgba(255,255,255,.18),transparent 30%);animation:spin 14s linear infinite}
+.cta .wrap{position:relative}
+.cta h2{font-size:clamp(32px,4vw,58px)}
+.cta p{margin:18px auto 0;font-size:19px;opacity:.92}
+.cta .btn{margin-top:40px;background:#fff;color:#C2210F}
+
+/* footer */
+footer{background:#04071A;padding-block:72px 40px;color:var(--mute);font-size:15px}
+footer .top{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;padding-bottom:40px;border-bottom:1px solid var(--line)}
+footer .logo svg{height:46px;width:auto}
+footer ul{display:flex;gap:28px;flex-wrap:wrap;list-style:none;margin:0;padding:0;font-weight:500;color:#DCE1FF}
+footer .info{margin-top:32px;line-height:1.9}
+footer .copy{margin-top:22px;font:500 13px var(--en);color:#6B739A}
+
+/* v3 flash */
+.orb canvas{position:absolute;inset:-14%;width:128%;height:128%}
+.orb .flame{width:22%}
+.blob{position:absolute;border-radius:50%;pointer-events:none;will-change:transform}
+.blob.b1{width:60vw;height:60vw;left:-15vw;top:-25vw;background:radial-gradient(circle,rgba(45,80,230,.35),transparent 65%);animation:drift1 18s ease-in-out infinite}
+.blob.b2{width:55vw;height:55vw;right:-20vw;bottom:-30vw;background:radial-gradient(circle,rgba(255,61,46,.32),transparent 65%);animation:drift2 22s ease-in-out infinite}
+.blob.b3{width:30vw;height:30vw;left:40vw;top:10vh;background:radial-gradient(circle,rgba(255,122,26,.16),transparent 65%);animation:drift1 26s ease-in-out infinite reverse}
+@keyframes drift1{50%{transform:translate(12vw,10vh) scale(1.15)}}
+@keyframes drift2{50%{transform:translate(-14vw,-12vh) scale(1.1)}}
+#glow{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(circle,rgba(255,122,26,.13),rgba(45,80,230,.08) 40%,transparent 68%);opacity:0;transition:opacity .4s}
+body.cur #glow{opacity:1}
+.cursor{position:fixed;left:0;top:0;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--glow);pointer-events:none;z-index:60;opacity:0;transition:width .25s,height .25s,margin .25s,background .25s,opacity .3s}
+body.cur .cursor{opacity:1}
+.cursor.big{width:56px;height:56px;margin:-28px 0 0 -28px;background:rgba(255,122,26,.25);border:1px solid var(--glow)}
+.card{transform-style:preserve-3d;will-change:transform}
+.card .spot{position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(400px circle at var(--mx,50%) var(--my,50%),rgba(255,193,92,.18),transparent 45%);opacity:0;transition:opacity .3s}
+.card:hover .spot{opacity:1}
+.card:hover{transform:none}
+.card .ico,.card h3{transform:translateZ(40px)}
+.duo-wrap.pre2 .ai{clip-path:inset(0 100% 0 0)}
+.duo-wrap.pre2 .fx{clip-path:inset(0 0 0 100%)}
+.duo-wrap.pre2 .mid{scale:0}
+.duo .ai,.duo .fx{transition:clip-path 1.3s cubic-bezier(.7,0,.2,1)}
+.duo-wrap .mid{transition:scale .8s cubic-bezier(.2,1.6,.4,1) .9s}
+.huge{overflow:hidden;white-space:nowrap;padding-block:40px;background:var(--night)}
+.huge div{display:inline-flex;gap:60px;font:700 clamp(80px,12vw,200px)/1 var(--en);letter-spacing:-.04em;animation:slide 30s linear infinite}
+.huge span{color:transparent;-webkit-text-stroke:1.5px rgba(126,150,255,.35)}
+.huge span.f{-webkit-text-stroke:0;background:var(--fire);-webkit-background-clip:text;background-clip:text}
+@media (pointer:coarse){#glow,.cursor{display:none}}
+/* books */
+.books{background:radial-gradient(60% 70% at 15% 50%,rgba(255,122,26,.14),transparent 70%),radial-gradient(50% 60% at 90% 20%,rgba(45,80,230,.18),transparent 70%),var(--night);overflow:hidden}
+.books .row2{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(40px,6vw,100px);align-items:center}
+.stage{perspective:1600px;display:grid;place-items:center;padding:40px 0}
+.book{position:relative;width:min(340px,70vw);aspect-ratio:946/1400;transform-style:preserve-3d;transform:rotateY(-24deg) rotateX(6deg);transition:transform .8s cubic-bezier(.2,.8,.2,1);animation:bob 6s ease-in-out infinite}
+@keyframes bob{50%{translate:0 -12px}}
+.book .fc,.book .sp,.book .pg{position:absolute;inset:0}
+.book .fc{border-radius:3px 10px 10px 3px;background:#FFF7EA;box-shadow:inset 6px 0 10px rgba(0,0,0,.18),0 40px 80px rgba(0,0,0,.55);transform:translateZ(14px);overflow:hidden}
+.book .fc img{display:block;width:100%;height:100%;object-fit:cover}
+.book .fc::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.55) 50%,transparent 60%);background-size:250% 100%;animation:shine 5s ease-in-out infinite}
+@keyframes shine{0%,60%{background-position:150% 0}100%{background-position:-50% 0}}
+.book .sp{width:28px;left:-14px;background:linear-gradient(180deg,#F3E7D6 0 85%,#1E2940 85%);transform:rotateY(-90deg) translateZ(0);transform-origin:right}
+.book .pg{background:repeating-linear-gradient(90deg,#fff 0 2px,#e9e4d8 2px 3px);transform:translateZ(-14px);border-radius:3px 10px 10px 3px;box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.fc small{font:600 clamp(9px,.9vw,12px) var(--kr);color:#6B6F86;letter-spacing:.02em}
+.fc h4{font:900 clamp(38px,4.4vw,58px)/1 var(--kr);letter-spacing:-.04em;margin:8% 0 4%}
+.fc h4 em{font-style:normal;background:var(--fire);-webkit-background-clip:text;background-clip:text;color:transparent}
+.fc .st{font:700 clamp(13px,1.2vw,17px) var(--kr)}
+.fc .yt{margin-top:auto;background:#14182E;color:#fff;border-radius:8px;padding:9% 8% 8%;position:relative}
+.fc .yt b{display:block;font:800 clamp(12px,1.2vw,16px)/1.3 var(--kr)}
+.fc .yt span{font:500 clamp(8px,.75vw,10px) var(--kr);opacity:.6}
+.fc .stamp{position:absolute;right:-6%;top:-22%;border:3px solid #FF3D2E;color:#FF3D2E;font:900 clamp(11px,1vw,14px) var(--kr);padding:.35em .6em;border-radius:6px;rotate:12deg;background:#FFFDF7}
+.fc .by{margin-top:7%;display:flex;justify-content:space-between;font:600 clamp(8px,.75vw,10px) var(--kr);color:#6B6F86}
+.binfo h2{margin-bottom:10px}
+.binfo .ttl{font:800 clamp(22px,2vw,30px) var(--kr);margin:26px 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 28px}
+.chips span{font:600 13px var(--kr);padding:7px 12px;border-radius:99px;border:1px solid var(--line);color:var(--mute)}
+.kit{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:34px}
+.kit div{padding:18px 16px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.kit b{display:block;font:700 clamp(24px,2.2vw,32px) var(--en);background:var(--fire);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kit span{font:500 13px/1.45 var(--kr);color:var(--mute)}
+.books .note{font-size:13px;color:var(--mute);margin-top:14px}
+@media (max-width:1080px){.books .row2{grid-template-columns:1fr}.kit{grid-template-columns:repeat(2,1fr)}}
+/* game */
+.game{background:radial-gradient(55% 70% at 85% 50%,rgba(126,150,255,.14),transparent 70%),var(--night)}
+.game .row2{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(40px,6vw,100px);align-items:center}
+.gtabs{display:inline-flex;gap:6px;padding:6px;border-radius:99px;background:rgba(255,255,255,.05);border:1px solid var(--line);margin-bottom:22px}
+.gtabs button{all:unset;cursor:pointer;font:700 14px var(--kr);padding:9px 20px;border-radius:99px;color:var(--mute);transition:all .3s}
+.gtabs button.on{background:#F4F6FF;color:#0B1030}
+.bwrap{display:grid;justify-items:center}
+.board{position:relative;width:min(460px,80vw);aspect-ratio:1;border-radius:18px;padding:5%;background:linear-gradient(145deg,#E9C98F,#C99A5B);box-shadow:inset 0 2px 0 rgba(255,255,255,.4),inset 0 -6px 14px rgba(90,50,10,.35),0 50px 90px rgba(0,0,0,.55);transform:perspective(1200px) rotateX(14deg);transition:background .6s}
+.board.rv{background:linear-gradient(145deg,#2A8A5E,#17583C)}
+.grid{position:relative;width:100%;height:100%;display:grid}
+.grid .c{position:relative}
+.board:not(.rv) .grid .c::before,.board:not(.rv) .grid .c::after{content:"";position:absolute;background:rgba(70,40,10,.55)}
+.board:not(.rv) .grid .c::before{left:0;right:0;top:50%;height:1px}
+.board:not(.rv) .grid .c::after{top:0;bottom:0;left:50%;width:1px}
+.board.rv .grid{gap:3px}
+.board.rv .grid .c{background:rgba(0,0,0,.12);border-radius:4px}
+.st{position:absolute;inset:6%;border-radius:50%;z-index:1;transform:scale(0);transition:transform .35s cubic-bezier(.2,1.6,.4,1),background .25s .12s}
+.st.in{transform:scale(1)}
+.st.b{background:radial-gradient(circle at 35% 30%,#666,#111 55%,#000);box-shadow:0 3px 5px rgba(0,0,0,.45)}
+.st.w{background:radial-gradient(circle at 35% 30%,#fff,#E9E9E4 55%,#BDBDB5);box-shadow:0 3px 5px rgba(0,0,0,.3)}
+.st.flip{animation:flip .5s ease}
+@keyframes flip{50%{transform:scaleX(0)}}
+.st.win{box-shadow:0 0 0 3px #FFC15C,0 0 22px #FF7A1A}
+.gnote{margin-top:22px;font:500 13px var(--kr);color:var(--mute)}
+@media (max-width:1080px){.game .row2{grid-template-columns:1fr}}
+/* intro */
+#intro{position:fixed;inset:0;z-index:50;background:var(--night);display:grid;place-items:center;transition:transform 1s cubic-bezier(.8,0,.2,1) .1s}
+#intro.out{transform:translateY(-100%)}
+#intro .box{display:grid;justify-items:center;gap:26px}
+#intro svg{width:min(34vw,260px);overflow:visible}
+#intro .m{fill:none;stroke:url(#ig);stroke-width:24;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:520;stroke-dashoffset:520;animation:draw 1.3s cubic-bezier(.6,0,.2,1) .15s forwards}
+#intro .n{fill:var(--glow);opacity:0;transform-origin:183px 30px;animation:pop .5s cubic-bezier(.2,1.6,.4,1) 1.25s forwards}
+#intro .w{font:700 clamp(18px,2vw,26px) var(--en);letter-spacing:.32em;color:#DCE1FF;display:flex}
+#intro .w span{opacity:0;transform:translateY(12px);animation:rise .5s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(1.1s + var(--i) * .04s)}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pop{from{opacity:0;scale:0}to{opacity:1;scale:1}}
+.hero .anim{animation-delay:calc(var(--d,0s) + var(--intro,0s))}
+body.boot{--intro:2.1s}
+/* headline mask */
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 .ln>span{display:inline-block;transform:translateY(110%);animation:up 1s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--d) + var(--intro,0s))}
+@keyframes up{to{transform:none}}
+.rot{color:var(--glow);font-weight:700}
+.rot::after{content:"";display:inline-block;width:2px;height:1em;background:var(--glow);margin-left:3px;vertical-align:-.12em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+/* side dots */
+.dots{position:fixed;right:max(2vw,14px);top:50%;translate:0 -50%;z-index:15;display:grid;gap:14px}
+.dots a{display:block;width:10px;height:10px;border-radius:50%;background:rgba(174,182,218,.35);transition:all .35s;position:relative}
+.dots a.on{background:var(--fire);height:30px;border-radius:6px}
+.dots a span{position:absolute;right:22px;top:50%;translate:0 -50%;white-space:nowrap;font:500 13px var(--kr);color:var(--mute);opacity:0;transition:opacity .3s;pointer-events:none}
+.dots a:hover span,.dots a.on span{opacity:1}
+/* statement */
+.say{padding-block:clamp(120px,14vw,220px);background:var(--night)}
+.say p{font:900 clamp(30px,4.2vw,64px)/1.35 var(--kr);letter-spacing:-.02em;max-width:18em}
+.say p span{color:rgba(174,182,218,.18);transition:color .35s}
+.say p span.lit{color:var(--ink)}
+.say p span.hot.lit{color:var(--ember)}
+.say p span.cool.lit{color:var(--sky)}
+/* motion */
+.pre{opacity:0;transform:translateY(40px)}
+.in{animation:rise .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0s)}
+.hero .anim{animation:rise 1s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0s)}
+@keyframes rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@keyframes spin{to{rotate:360deg}}
+@keyframes pulse{50%{box-shadow:0 0 22px var(--glow);scale:1.3}}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@keyframes slide{to{transform:translateX(-50%)}}
+@keyframes flick{0%,100%{transform:scale(1,1) rotate(0)}25%{transform:scale(.96,1.05) rotate(-1.5deg)}50%{transform:scale(1.03,.97) rotate(1deg)}75%{transform:scale(.98,1.04) rotate(-.5deg)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.duo-wrap.pre2 .ai,.duo-wrap.pre2 .fx{clip-path:none}.duo-wrap.pre2 .mid{scale:1}.pre{opacity:1;transform:none}#intro{display:none}.hero h1 .ln>span{transform:none}.say p span{color:var(--ink)}}
+
+/* responsive */
+@media (max-width:1080px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.how .row{grid-template-columns:1fr}}
+@media (max-width:860px){
+  .dots{display:none}
+  .hero .wrap{grid-template-columns:1fr}.orb{justify-self:center;width:min(80%,420px)}
+  nav ul{display:none}
+  .duo{grid-template-columns:1fr}.duo>div{min-height:520px}.duo-wrap .mid{display:none}
+  .track{grid-template-columns:1fr}.track .line{display:none}
+  .list a{grid-template-columns:1fr 24px}.list time{grid-column:1/-1}
+}
+@media (max-width:560px){.grid4{grid-template-columns:1fr}.card{min-height:0}}
+</style>
+</head>
+<body>
+
+<div id="intro" aria-hidden="true"><div class="box">
+  <svg viewBox="0 -20 220 170"><defs><linearGradient id="ig" x1="0" x2="1"><stop offset="0" stop-color="#7E96FF"/><stop offset=".55" stop-color="#2D50E6"/><stop offset="1" stop-color="#FF7A1A"/></linearGradient></defs>
+  <path class="m" d="M14,30 L34.8,110 Q40,130 45.2,116.4 L60.8,75.6 Q66,62 71.2,75.6 L86.8,116.4 Q92,130 104,130 H140 A25,25 0 0 0 140,80 H132 A25,25 0 0 1 132,30 H170"/>
+  <circle class="n" cx="183" cy="30" r="13"/></svg>
+  <div class="w" id="iw"></div></div></div>
+<div class="dots" id="dots" role="navigation" aria-label="섹션 이동"></div>
+
+<div id="glow"></div><div class="cursor" id="cur"></div>
+<nav id="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="우피라 코어랩스 홈"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 655 140" overflow="visible"><g transform="translate(8.7,59.7) scale(0.6290)"><path d="M14,30 L34.8,110 Q40,130 45.2,116.4 L60.8,75.6 Q66,62 71.2,75.6 L86.8,116.4 Q92,130 104,130 H140 A25,25 0 0 0 140,80 H132 A25,25 0 0 1 132,30 H170" fill="none" stroke="#7E96FF" stroke-width="24" stroke-linejoin="round" stroke-linecap="round"/><path d="M177.5,19.7 Q172.0,17.8 169.0,3.6" fill="none" stroke="#C8F04B" stroke-width="3.12" stroke-linecap="round"/><circle cx="169.0" cy="3.6" r="4.42" fill="#C8F04B"></circle><path d="M186.6,18.9 Q193.1,11.1 195.1,-7.1" fill="none" stroke="#C8F04B" stroke-width="3.12" stroke-linecap="round"/><circle cx="195.1" cy="-7.1" r="4.42" fill="#C8F04B"></circle><path d="M193.1,24.1 Q200.9,24.9 212.3,13.1" fill="none" stroke="#C8F04B" stroke-width="3.12" stroke-linecap="round"/><circle cx="212.3" cy="13.1" r="4.42" fill="#C8F04B"></circle><path d="M194.4,32.4 Q194.9,34.8 205.9,34.9" fill="none" stroke="#C8F04B" stroke-width="3.12" stroke-linecap="round"/><circle cx="205.9" cy="34.9" r="4.42" fill="#C8F04B"></circle><circle cx="183.0" cy="30.0" r="9.10" fill="none" stroke="#C8F04B" stroke-width="7.80"/></g><g transform="translate(173.4,80.0) scale(0.6000)" fill="none" stroke="#F6F7FB" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"><path transform="translate(0,0)" d="M0,0 L27,100 L55,32 L83,100 L110,0"/><path transform="translate(136,0)" d="M0,50 A50,50 0 1 0 100,50 A50,50 0 1 0 0,50"/><path transform="translate(262,0)" d="M0,50 A50,50 0 1 0 100,50 A50,50 0 1 0 0,50"/><path transform="translate(388,0)" d="M0,100 V0 H30 A27,27 0 0 1 30,54 H0"/><path transform="translate(472,0)" d="M0,0 L40,52 L80,0"/><path transform="translate(472,0)" d="M40,52 V100"/><path transform="translate(578,0)" d="M0,100 V0 H30 A27,27 0 0 1 30,54 H0"/><path transform="translate(578,0)" d="M28,54 L62,100"/><path transform="translate(666,0)" d="M0,100 L43,0 L86,100"/></g><g transform="translate(175.4,159.2) scale(0.1560)" fill="none" stroke="#F6F7FB" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"><path transform="translate(0,0)" d="M91,21 A50,50 0 1 0 91,79"/><path transform="translate(152,0)" d="M0,50 A50,50 0 1 0 100,50 A50,50 0 1 0 0,50"/><path transform="translate(312,0)" d="M0,100 V0 H30 A27,27 0 0 1 30,54 H0"/><path transform="translate(312,0)" d="M28,54 L62,100"/><path transform="translate(434,0)" d="M58,0 H0 V100 H58"/><path transform="translate(434,0)" d="M0,50 H48"/><path transform="translate(652,0)" d="M0,0 V100 H54"/><path transform="translate(766,0)" d="M0,100 L43,0 L86,100"/><path transform="translate(912,0)" d="M0,100 V0 H28 A25,25 0 0 1 28,50 H0"/><path transform="translate(912,0)" d="M28,50 H32 A25,25 0 0 1 32,100 H0"/><path transform="translate(1030,0)" d="M62,12 C54,2 42,0 32,0 C14,0 3,11 3,26 C3,58 64,42 64,74 C64,90 50,100 32,100 C20,100 7,95 1,84"/></g></svg></a>
+    <ul>
+      <li><a href="#about">회사 소개</a></li>
+      <li><a href="#biz">사업 영역</a></li>
+      <li><a href="#vision">비전</a></li>
+      <li><a href="#news">소식</a></li>
+      <li><a href="#join">채용</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <canvas id="net" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div>
+      <span class="kicker anim"><i></i>AI × Passion, 우직한 불꽃 우피라 코어랩스</span>
+      <h1><span class="ln"><span style="--d:.1s"><b>AI를 통해</b></span></span><span class="ln"><span style="--d:.25s">내일을 밝히는 우피라</span></span></h1>
+      <p class="sub anim" style="--d:.24s">사람의 이야기에 AI의 힘을 더해 미래를 엽니다. 우피라 코어랩스는 <span class="rot" id="rot">미디어</span>로 일상에 닿는 혁신을 만들어 갑니다.</p>
+      <div class="btns anim" style="--d:.36s">
+        <a class="btn fire" href="#biz">우피라 둘러보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn ghost" href="#vision">우리의 비전</a>
+      </div>
+    </div>
+    <div class="orb anim" style="--d:.2s" aria-hidden="true">
+      <canvas id="globe"></canvas>
+      <div class="ring r2"></div><div class="ring r3"></div>
+      <div class="core"></div>
+      <svg class="flame" viewBox="0 0 120 160">
+        <defs>
+          <linearGradient id="f1" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FF3D2E"/><stop offset=".6" stop-color="#FF7A1A"/><stop offset="1" stop-color="#FFC15C"/></linearGradient>
+          <linearGradient id="f2" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FFC15C"/><stop offset="1" stop-color="#FFF3D6"/></linearGradient>
+          <linearGradient id="f3" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#2D50E6"/><stop offset="1" stop-color="#7E96FF"/></linearGradient>
+        </defs>
+        <path d="M60 4C66 34 98 52 98 96a38 38 0 0 1-76 0c0-20 10-30 18-40 2 12 8 18 14 20C52 54 50 28 60 4Z" fill="url(#f1)"/>
+        <path d="M62 62c4 18 22 26 22 46a24 24 0 0 1-48 0c0-12 6-18 11-24 2 8 6 11 9 12-2-12 1-24 6-34Z" fill="url(#f2)"/>
+        <circle cx="60" cy="122" r="9" fill="url(#f3)"/>
+      </svg>
+      <span class="tag t1">AI · Intelligence</span>
+      <span class="tag t2">Passion · Flame</span>
+    </div>
+  </div>
+  <div class="scrollcue">SCROLL<span></span></div>
+</header>
+
+<div class="ticker" aria-hidden="true"><div id="tick"></div></div>
+
+<section class="duo-wrap" id="about">
+  <div class="duo">
+    <div class="ai">
+      <div class="big aiw" aria-label="AI"><svg viewBox="0 0 140 100"><path class="ln" d="M8 94 L45 6 L82 94 M24 58 H66 M122 6 V94"/><circle cx="45" cy="6" r="5.5"/><circle cx="122" cy="6" r="5.5"/></svg></div>
+      <h3>AI 블루</h3>
+      <p>데이터와 기술로 더 빠르고 정확하게. 조사하고, 만들고, 넓히는 일은 AI와 함께합니다.</p>
+      <div class="sw"><span style="background:#1C2F8C">Deep Cobalt<br>#1C2F8C</span><span style="background:#2D50E6">Cobalt<br>#2D50E6</span><span style="background:#7E96FF;color:#0E1640">Sky<br>#7E96FF</span></div>
+    </div>
+    <div class="fx">
+      <div class="big pw" aria-label="Passion"><b>Passion</b></div>
+      <h3>Passion 레드</h3>
+      <p>사람의 이야기와 끈기로 끝까지. 방향을 정하고 마지막까지 다듬는 것은 사람의 몫입니다.</p>
+      <div class="sw"><span style="background:#FF3D2E">Flame<br>#FF3D2E</span><span style="background:#FF7A1A">Ember<br>#FF7A1A</span><span style="background:#FFC15C;color:#5A1A08">Glow<br>#FFC15C</span></div>
+    </div>
+  </div>
+  <div class="mid" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 0 240 170" overflow="visible"><g transform="translate(0.0,0.0) scale(1.0000)"><path d="M14,30 L34.8,110 Q40,130 45.2,116.4 L60.8,75.6 Q66,62 71.2,75.6 L86.8,116.4 Q92,130 104,130 H140 A25,25 0 0 0 140,80 H132 A25,25 0 0 1 132,30 H170" fill="none" stroke="#7E96FF" stroke-width="24" stroke-linejoin="round" stroke-linecap="round"/><path d="M177.5,19.7 Q172.0,17.8 169.0,3.6" fill="none" stroke="#C8F04B" stroke-width="3.12" stroke-linecap="round"/><circle cx="169.0" cy="3.6" r="4.42" fill="#C8F04B"></circle><path d="M186.6,18.9 Q193.1,11.1 195.1,-7.1" fill="none" stroke="#C8F04B" stroke-width="3.12" stroke-linecap="round"/><circle cx="195.1" cy="-7.1" r="4.42" fill="#C8F04B"></circle><path d="M193.1,24.1 Q200.9,24.9 212.3,13.1" fill="none" stroke="#C8F04B" stroke-width="3.12" stroke-linecap="round"/><circle cx="212.3" cy="13.1" r="4.42" fill="#C8F04B"></circle><path d="M194.4,32.4 Q194.9,34.8 205.9,34.9" fill="none" stroke="#C8F04B" stroke-width="3.12" stroke-linecap="round"/><circle cx="205.9" cy="34.9" r="4.42" fill="#C8F04B"></circle><circle cx="183.0" cy="30.0" r="9.10" fill="none" stroke="#C8F04B" stroke-width="7.80"/></g></svg></div>
+</section>
+
+<section class="say" id="say"><div class="wrap"><p id="sayp">우리는 AI를 지성으로, Passion을 엔진으로 삼아 사람들의 일과 생활을 하루하루 더 낫게 바꿉니다.</p></div></section>
+
+<div class="huge" aria-hidden="true"><div id="huge"></div></div>
+
+<section class="band" id="biz">
+  <div class="wrap">
+    <p class="eyebrow">Business</p>
+    <h2>AI를 기반으로 하는 네 개의 사업</h2>
+    <p class="lead">네 사업은 따로 움직이지 않습니다. 콘텐츠가 기술을 만나고, 기술이 다시 콘텐츠를 키웁니다.</p>
+    <div class="grid4" id="cards"></div>
+  </div>
+</section>
+
+<section class="band books" id="books">
+  <div class="wrap row2">
+    <div class="stage reveal"><div class="book" id="book">
+      <div class="pg"></div><div class="sp"></div>
+      <div class="fc"><img src="book-cover.jpg" alt="진짜 AI 머니: 유튜브에 속지 말자 표지"></div>
+    </div></div>
+    <div class="binfo reveal" style="--d:.15s">
+      <p class="eyebrow">Publishing · 아이보라</p>
+      <h2>우피라의 첫 번째 책</h2>
+      <p class="lead">사람이 기획하고 AI가 쓰는 전자책 브랜드 아이보라. 그 첫 책은 'AI로 월 1,000만 원' 같은 주장을 AI가 직접 계산하고 판정한 기록입니다.</p>
+      <p class="ttl">진짜 AI 머니: 유튜브에 속지 말자</p>
+      <div class="chips"><span>전자책 PDF</span><span>신국판 172쪽</span><span>3부 14장 · 부록 4편</span><span>2026년 12월 초판</span></div>
+      <div class="kit">
+        <div><b>10</b><span>유명 AI 부업, AI가 내린 판정표</span></div>
+        <div><b>30</b><span>복사해서 바로 쓰는 업무 지시문</span></div>
+        <div><b>4칸</b><span>결과물이 달라지는 업무 지시서</span></div>
+        <div><b>30일</b><span>비용 0원에서 첫 1만 원까지</span></div>
+      </div>
+      <span class="btn ghost" aria-disabled="true" style="cursor:default">포스타입 판매 준비 중</span>
+    </div>
+  </div>
+</section>
+
+<section class="band game" id="game">
+  <div class="wrap row2">
+    <div class="reveal">
+      <p class="eyebrow b">Game · 개발 중</p>
+      <h2>흑백스톤:<br>오목 &amp; 리버시</h2>
+      <p class="lead">광고에 방해받지 않는 예쁜 오목과 리버시. 매일 3분 묘수풀이, 그리고 카톡 링크 하나로 가족·친구와 바로 두는 캐주얼 보드게임입니다.</p>
+      <div class="chips"><span>iPhone</span><span>iPad</span><span>Android 폰·태블릿</span><span>PC·모바일 웹</span></div>
+      <div class="kit">
+        <div><b>0회</b><span>강제 전면·팝업 광고</span></div>
+        <div><b>2종목</b><span>오목 15×15 · 리버시 8×8</span></div>
+        <div><b>6단</b><span>기기 안에서 두는 AI 상대</span></div>
+        <div><b>링크 1개</b><span>설치 없이 친구와 바로 대국</span></div>
+      </div>
+    </div>
+    <div class="bwrap reveal" style="--d:.15s">
+      <div class="gtabs" role="tablist"><button class="on" data-g="o">오목</button><button data-g="r">리버시</button></div>
+      <div class="board" id="board"><div class="grid" id="grid"></div></div>
+      <p class="gnote">화면 속 대국은 자동으로 진행되는 미리보기예요.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band how">
+  <div class="wrap row">
+    <div>
+      <p class="eyebrow b">How we work</p>
+      <h2>사람이 묻고,<br>AI가 답을 넓힙니다</h2>
+      <p class="lead">기획과 방향은 사람이 정하고, 조사와 구현은 AI와 함께 빠르게 해냅니다. 그리고 끝까지 다듬는 우직함으로 완성합니다.</p>
+    </div>
+    <div class="steps" id="steps"></div>
+  </div>
+</section>
+
+<section class="band road" id="vision">
+  <div class="wrap">
+    <p class="eyebrow">Vision</p>
+    <h2>작은 불꽃에서,<br>세상을 밝히는 기업으로</h2>
+    <p class="lead">AI로 내일을 밝히는 기업. 우피라가 걸어갈 길입니다.</p>
+    <div class="track" id="track"><div class="line"><i></i></div></div>
+  </div>
+</section>
+
+<section class="band news" id="news">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="eyebrow b">News</p><h2>공지사항</h2></div>
+      <a class="more" href="#news">전체 보기 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="list" id="list"></div>
+    
+  </div>
+</section>
+
+<section class="band cta" id="join">
+  <div class="wrap">
+    <h2>미래를 밝힐 다음 이야기를<br>우피라와 함께 만들어요</h2>
+    <p>협업 제안과 문의는 회사 메일로 보내 주세요.</p>
+    <a class="btn" href="#join">contact@woopyra.com <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="top">
+      <a class="logo" href="#top" aria-label="우피라 코어랩스"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 655 140" overflow="visible"><g transform="translate(8.7,59.7) scale(0.6290)"><path d="M14,30 L34.8,110 Q40,130 45.2,116.4 L60.8,75.6 Q66,62 71.2,75.6 L86.8,116.4 Q92,130 104,130 H140 A25,25 0 0 0 140,80 H132 A25,25 0 0 1 132,30 H170" fill="none" stroke="#7E96FF" stroke-width="24" stroke-linejoin="round" stroke-linecap="round"/><path d="M177.5,19.7 Q172.0,17.8 169.0,3.6" fill="none" stroke="#C8F04B" stroke-width="3.12" stroke-linecap="round"/><circle cx="169.0" cy="3.6" r="4.42" fill="#C8F04B"></circle><path d="M186.6,18.9 Q193.1,11.1 195.1,-7.1" fill="none" stroke="#C8F04B" stroke-width="3.12" stroke-linecap="round"/><circle cx="195.1" cy="-7.1" r="4.42" fill="#C8F04B"></circle><path d="M193.1,24.1 Q200.9,24.9 212.3,13.1" fill="none" stroke="#C8F04B" stroke-width="3.12" stroke-linecap="round"/><circle cx="212.3" cy="13.1" r="4.42" fill="#C8F04B"></circle><path d="M194.4,32.4 Q194.9,34.8 205.9,34.9" fill="none" stroke="#C8F04B" stroke-width="3.12" stroke-linecap="round"/><circle cx="205.9" cy="34.9" r="4.42" fill="#C8F04B"></circle><circle cx="183.0" cy="30.0" r="9.10" fill="none" stroke="#C8F04B" stroke-width="7.80"/></g><g transform="translate(173.4,80.0) scale(0.6000)" fill="none" stroke="#F6F7FB" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"><path transform="translate(0,0)" d="M0,0 L27,100 L55,32 L83,100 L110,0"/><path transform="translate(136,0)" d="M0,50 A50,50 0 1 0 100,50 A50,50 0 1 0 0,50"/><path transform="translate(262,0)" d="M0,50 A50,50 0 1 0 100,50 A50,50 0 1 0 0,50"/><path transform="translate(388,0)" d="M0,100 V0 H30 A27,27 0 0 1 30,54 H0"/><path transform="translate(472,0)" d="M0,0 L40,52 L80,0"/><path transform="translate(472,0)" d="M40,52 V100"/><path transform="translate(578,0)" d="M0,100 V0 H30 A27,27 0 0 1 30,54 H0"/><path transform="translate(578,0)" d="M28,54 L62,100"/><path transform="translate(666,0)" d="M0,100 L43,0 L86,100"/></g><g transform="translate(175.4,159.2) scale(0.1560)" fill="none" stroke="#F6F7FB" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"><path transform="translate(0,0)" d="M91,21 A50,50 0 1 0 91,79"/><path transform="translate(152,0)" d="M0,50 A50,50 0 1 0 100,50 A50,50 0 1 0 0,50"/><path transform="translate(312,0)" d="M0,100 V0 H30 A27,27 0 0 1 30,54 H0"/><path transform="translate(312,0)" d="M28,54 L62,100"/><path transform="translate(434,0)" d="M58,0 H0 V100 H58"/><path transform="translate(434,0)" d="M0,50 H48"/><path transform="translate(652,0)" d="M0,0 V100 H54"/><path transform="translate(766,0)" d="M0,100 L43,0 L86,100"/><path transform="translate(912,0)" d="M0,100 V0 H28 A25,25 0 0 1 28,50 H0"/><path transform="translate(912,0)" d="M28,50 H32 A25,25 0 0 1 32,100 H0"/><path transform="translate(1030,0)" d="M62,12 C54,2 42,0 32,0 C14,0 3,11 3,26 C3,58 64,42 64,74 C64,90 50,100 32,100 C20,100 7,95 1,84"/></g></svg></a>
+      <ul><li><a href="#about">회사 소개</a></li><li><a href="#biz">사업 영역</a></li><li><a href="#vision">비전</a></li><li><a href="#news">소식</a></li><li><a href="#join">채용</a></li></ul>
+    </div>
+    <p class="info">상호 우피라 코어랩스 · 대표 이우섭 · 사업자등록번호 859-15-02821<br>서울특별시 강남구 강남대로62길 31-10, 104호 · contact@woopyra.com</p>
+    <p class="copy">© 2026 WOOPYRA CORE LABS. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+{
+const I = {
+  play:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/>',
+  book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 7h6"/>',
+  mega:'<path d="M3 11v2a2 2 0 0 0 2 2h1l4 4V5L6 9H5a2 2 0 0 0-2 2z"/><path d="M14 8a5 5 0 0 1 0 8M17 5a9 9 0 0 1 0 14"/>',
+  code:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 10l-2 2 2 2M15 10l2 2-2 2M13 9l-2 6"/>',
+  ask:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/>',
+  loop:'<path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/>',
+  stack:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
+  arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>'
+};
+const svg = (k, cls='') => `<svg viewBox="0 0 24 24" class="${cls}">${I[k]}</svg>`;
+
+const biz = [
+  ['play','미디어','Media','유튜브, 블로그, 카페에서 AI를 일과 생활에 쓰는 실제 이야기를 누구나 따라 할 수 있게 전합니다.','prep','준비 중'],
+  ['book','출판','Publishing','사람이 기획과 이야기의 뼈대를 세우고 AI가 조사와 빈틈을 채워 책을 완성합니다. 출판 브랜드 아이보라.','run','운영 중'],
+  ['mega','마케팅','Marketing','미디어와 출판을 직접 운영하며 얻은 경험으로, 브랜드가 알맞은 사람에게 닿도록 돕습니다.','prep','준비 중'],
+  ['code','앱·프로그램','Apps','오목·리버시 게임과 통합 투자 시스템을 만들고 있습니다. 이 기술은 SaaS 서비스로 이어집니다.','dev','개발 중']
+];
+document.getElementById('cards').innerHTML = biz.map(([i,t,e,d,s,l],n)=>
+  `<article class="card reveal" style="--d:${n*.1}s"><span class="spot"></span><span class="en">${e}</span><div class="ico">${svg(i)}</div><h3>${t}</h3><p>${d}</p><span class="st ${s}">${l}</span></article>`).join('');
+
+const steps = [
+  ['ask','사람이 묻고, AI가 넓힙니다','기획과 방향은 사람이 정하고, 조사와 구현은 AI와 함께 빠르게 해냅니다.'],
+  ['loop','작게 만들고 끝까지 다듬습니다','작은 결과물을 먼저 내놓고, 쓰는 사람의 반응으로 계속 고쳐 갑니다.'],
+  ['stack','우직하게 쌓아 갑니다','화려한 약속보다 하나씩 완성한 결과로 말합니다.']
+];
+document.getElementById('steps').innerHTML = steps.map(([i,t,d],n)=>
+  `<div class="step reveal" style="--d:${n*.12}s"><div class="ic">${svg(i)}</div><div><h3>${t}</h3><p>${d}</p></div></div>`).join('');
+
+const stages = [
+  ['지금','불을 붙이다','출판과 첫 앱으로 우리의 방식이 통한다는 것을 보여 줍니다.','now'],
+  ['다음','불씨를 넓히다','미디어 채널과 여러 앱으로 더 많은 사람을 만나고, 같은 불꽃을 품은 동료들과 팀을 이룹니다.',''],
+  ['그다음','세상을 밝히다','쌓아 온 기술과 콘텐츠를 SaaS 서비스로 묶어, 일과 생활의 문제를 푸는 플랫폼을 가진 어엿한 기업으로 자랍니다.','']
+];
+document.getElementById('track').insertAdjacentHTML('beforeend', stages.map(([k,t,d,c],n)=>
+  `<div class="stage reveal ${c}" style="--d:${n*.18}s"><span class="dot"></span><small>${k}</small><h3>${t}</h3><p>${d}</p></div>`).join(''));
+
+const news = [['2026.12','우피라 코어랩스 공식 홈페이지를 열었습니다'],['2026.12','출판 브랜드 아이보라를 소개합니다'],['2026.12','우피라 코어랩스가 첫발을 내디뎠습니다']];
+document.getElementById('list').innerHTML = news.map(([d,t])=>`<a href="#news"><time>${d}</time><span>${t}</span>${svg('arrow')}</a>`).join('');
+
+const words = ['AI','<em>Innovation</em>','미디어','출판','<em>Passion</em>','마케팅','앱·프로그램','<em>Future</em>'];
+const run = words.map((w,i)=>`<span>${w}</span><i class="${i%2?'b':''}"></i>`).join('');
+document.getElementById('tick').innerHTML = run + run;
+
+/* intro */
+const intro = document.getElementById('intro');
+const calm0 = matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.getElementById('iw').innerHTML = [...'WOOPYRA CORE LABS'].map((c,i)=>`<span style="--i:${i}">${c===' '?'&nbsp;':c}</span>`).join('');
+if (!calm0) {
+  document.body.classList.add('boot');
+  const leave = () => { intro.classList.add('out'); setTimeout(()=>intro.remove(), 1300); };
+  setTimeout(leave, 2000); intro.addEventListener('click', leave);
+} else intro.remove();
+
+/* rotating word */
+const rot = document.getElementById('rot'), rw = ['미디어','출판','마케팅','앱 개발'];
+let ri = 0;
+const typeWord = async () => {
+  if (calm0) return;
+  const sleep = ms => new Promise(r=>setTimeout(r,ms));
+  await sleep(3800);
+  for (;;) {
+    const w = rw[ri];
+    for (let k = w.length; k >= 0; k--) { rot.textContent = w.slice(0,k); await sleep(60); }
+    ri = (ri+1) % rw.length; const n = rw[ri];
+    for (let k = 1; k <= n.length; k++) { rot.textContent = n.slice(0,k); await sleep(110); }
+    await sleep(1800);
+  }
+};
+typeWord();
+
+/* side dots */
+const secs = [['top','처음'],['about','AI & Passion'],['biz','사업 영역'],['books','출판'],['game','게임'],['vision','비전'],['news','소식'],['join','함께하기']];
+const dots = document.getElementById('dots');
+dots.innerHTML = secs.map(([id,l])=>`<a href="#${id}" data-id="${id}"><span>${l}</span></a>`).join('');
+const dio = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) dots.querySelectorAll('a').forEach(a => a.classList.toggle('on', a.dataset.id === e.target.id));
+}), {rootMargin:'-45% 0px -50% 0px'});
+secs.forEach(([id]) => { const el = document.getElementById(id); if (el) dio.observe(el); });
+
+/* statement: words light up with scroll */
+const sp = document.getElementById('sayp');
+const hot = ['Passion을','엔진으로'], cool = ['AI를','지성으로,'];
+sp.innerHTML = sp.textContent.split(' ').map(w=>`<span class="${hot.includes(w)?'hot':cool.includes(w)?'cool':''}">${w}</span> `).join('');
+const sws = [...sp.querySelectorAll('span')];
+const lightUp = () => {
+  const r = sp.getBoundingClientRect();
+  const p = Math.min(1, Math.max(0, (innerHeight*.85 - r.top) / (r.height + innerHeight*.35)));
+  const k = Math.round(p * sws.length);
+  sws.forEach((w,i) => w.classList.toggle('lit', i < k));
+};
+addEventListener('scroll', lightUp, {passive:true}); lightUp();
+
+const nav = document.getElementById('nav');
+const onScroll = () => nav.classList.toggle('on', scrollY > 40);
+addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (!calm && 'IntersectionObserver' in window) {
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.remove('pre'); e.target.classList.add('in'); io.unobserve(e.target); }
+  }), {threshold:.15});
+  document.querySelectorAll('.reveal, section h2, .lead, .eyebrow').forEach(el => {
+    if (el.closest('.hero')) return;
+    const r = el.getBoundingClientRect();
+    if (r.top > innerHeight) { el.classList.add('pre'); io.observe(el); }
+  });
+  const track = document.getElementById('track');
+  const tio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { track.style.setProperty('--p', 1); tio.disconnect(); } }), {threshold:.4});
+  tio.observe(track);
+} else document.getElementById('track').style.setProperty('--p', 1);
+
+/* hero canvas: neural network + rising embers */
+const cv = document.getElementById('net'), cx = cv.getContext('2d');
+let W, H, dpr, nodes = [], embers = [];
+const size = () => {
+  dpr = Math.min(devicePixelRatio || 1, 2);
+  W = cv.clientWidth; H = cv.clientHeight;
+  cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr,0,0,dpr,0,0);
+  const n = Math.round(Math.min(90, W * H / 16000));
+  nodes = Array.from({length:n}, () => ({x:Math.random()*W, y:Math.random()*H, vx:(Math.random()-.5)*.35, vy:(Math.random()-.5)*.35, r:Math.random()*1.8+.8}));
+  embers = Array.from({length:Math.round(n*.6)}, () => newEmber(true));
+};
+function newEmber(any) {
+  return {x: W*(.45+Math.random()*.55), y: any ? Math.random()*H : H + 10, v: .3+Math.random()*.9, r: Math.random()*2+.6, a: Math.random()*.6+.3, w: Math.random()*Math.PI*2};
+}
+const ro = new ResizeObserver(size); ro.observe(cv);
+let mx = -999, my = -999;
+cv.parentElement.addEventListener('pointermove', e => { const b = cv.getBoundingClientRect(); mx = e.clientX - b.left; my = e.clientY - b.top; });
+cv.parentElement.addEventListener('pointerleave', () => { mx = my = -999; });
+function frame() {
+  cx.clearRect(0,0,W,H);
+  for (const p of nodes) {
+    p.x += p.vx; p.y += p.vy;
+    if (p.x < 0 || p.x > W) p.vx *= -1;
+    if (p.y < 0 || p.y > H) p.vy *= -1;
+  }
+  for (let i = 0; i < nodes.length; i++) {
+    const a = nodes[i];
+    for (let j = i+1; j < nodes.length; j++) {
+      const b = nodes[j], d = Math.hypot(a.x-b.x, a.y-b.y);
+      if (d < 150) { cx.strokeStyle = `rgba(126,150,255,${(1-d/150)*.28})`; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(a.x,a.y); cx.lineTo(b.x,b.y); cx.stroke(); }
+    }
+    const dm = Math.hypot(a.x-mx, a.y-my);
+    if (dm < 200) { cx.strokeStyle = `rgba(255,122,26,${(1-dm/200)*.55})`; cx.beginPath(); cx.moveTo(a.x,a.y); cx.lineTo(mx,my); cx.stroke(); }
+    cx.fillStyle = dm < 200 ? '#FFC15C' : 'rgba(158,178,255,.85)';
+    cx.beginPath(); cx.arc(a.x,a.y,a.r,0,7); cx.fill();
+  }
+  for (const e of embers) {
+    e.y -= e.v; e.w += .03; e.x += Math.sin(e.w)*.4;
+    if (e.y < -10) Object.assign(e, newEmber(false));
+    const fade = Math.min(1, e.y / H * 1.4);
+    cx.fillStyle = `rgba(255,${120+Math.round(e.r*30)},40,${e.a*fade})`;
+    cx.beginPath(); cx.arc(e.x,e.y,e.r,0,7); cx.fill();
+  }
+  if (!calm) requestAnimationFrame(frame);
+}
+size(); frame();
+
+/* globe: particle sphere, blue to flame */
+const gc = document.getElementById('globe'), gx = gc.getContext('2d');
+const N = 1400, pts = [];
+for (let i = 0; i < N; i++) {
+  const y = 1 - (i / (N - 1)) * 2, r = Math.sqrt(1 - y*y), th = Math.PI * (3 - Math.sqrt(5)) * i;
+  pts.push([Math.cos(th)*r, y, Math.sin(th)*r, Math.random()*6.28]);
+}
+const lerp = (a,b,t) => a + (b-a)*t;
+const C1 = [126,150,255], C2 = [45,80,230], C3 = [255,122,26], C4 = [255,61,46];
+const col = t => { const [a,b,u] = t < .5 ? [C1,C2,t*2] : t < .7 ? [C2,C3,(t-.5)/.2] : [C3,C4,(t-.7)/.3]; return a.map((v,i)=>Math.round(lerp(v,b[i],u))); };
+let GW, GH, rotY = 0, rotX = -.35, tY = 0, tX = -.35;
+const gsize = () => { const d = Math.min(devicePixelRatio||1,2); GW = gc.clientWidth; GH = gc.clientHeight; gc.width = GW*d; gc.height = GH*d; gx.setTransform(d,0,0,d,0,0); };
+const gro = new ResizeObserver(gsize); gro.observe(gc); gsize();
+addEventListener('pointermove', e => { tY = (e.clientX / innerWidth - .5) * 1.6; tX = -.35 + (e.clientY / innerHeight - .5) * .8; });
+let gt = 0;
+function globe() {
+  gt += .016; rotY += .0035; 
+  const ry = rotY + lerp(0, tY, .9), rx = rotX = lerp(rotX, tX, .05);
+  gx.clearRect(0,0,GW,GH);
+  const R0 = Math.min(GW,GH) * .42, cx0 = GW/2, cy0 = GH/2;
+  const cy = Math.cos(ry), sy = Math.sin(ry), cxr = Math.cos(rx), sxr = Math.sin(rx);
+  const breathe = 1 + Math.sin(gt*1.2) * .02;
+  for (const [x,y,z,ph] of pts) {
+    let X = x*cy - z*sy, Z = x*sy + z*cy;
+    let Y = y*cxr - Z*sxr; Z = y*sxr + Z*cxr;
+    const depth = (Z + 1) / 2, sc = R0 * breathe * (1 + Z*.12);
+    const t = Math.min(1, Math.max(0, (Y + 1) / 2 * .85 + (X + 1) * .1));
+    const [r,g,b] = col(t);
+    const tw = .55 + .45 * Math.sin(gt*2 + ph);
+    gx.fillStyle = `rgba(${r},${g},${b},${(.3 + depth*.7) * tw})`;
+    const s = 1.1 + depth * 2.4;
+    gx.fillRect(cx0 + X*sc - s/2, cy0 + Y*sc - s/2, s, s);
+  }
+  if (!calm) requestAnimationFrame(globe);
+}
+globe();
+
+/* huge marquee */
+const hw = ['WOOPYRA','AI','PASSION','CORE LABS','FUTURE'];
+const hrun = hw.map((w,i)=>`<span class="${i%2?'f':''}">${w}</span>`).join('');
+document.getElementById('huge').innerHTML = hrun + hrun;
+
+/* cursor + glow */
+if (matchMedia('(pointer:fine)').matches && !calm) {
+  const glow = document.getElementById('glow'), cur = document.getElementById('cur');
+  let x = innerWidth/2, y = innerHeight/2, gx2 = x, gy2 = y;
+  addEventListener('pointermove', e => { x = e.clientX; y = e.clientY; document.body.classList.add('cur'); });
+  document.addEventListener('pointerleave', () => document.body.classList.remove('cur'));
+  const follow = () => { gx2 = lerp(gx2, x, .12); gy2 = lerp(gy2, y, .12); glow.style.transform = `translate(${gx2}px,${gy2}px)`; cur.style.transform = `translate(${x}px,${y}px)`; requestAnimationFrame(follow); };
+  follow();
+  document.querySelectorAll('a, .card, .btn').forEach(el => { el.addEventListener('pointerenter', () => cur.classList.add('big')); el.addEventListener('pointerleave', () => cur.classList.remove('big')); });
+
+  /* card tilt + spotlight */
+  document.querySelectorAll('.card').forEach(c => {
+    c.addEventListener('pointermove', e => {
+      const b = c.getBoundingClientRect(), px = (e.clientX - b.left) / b.width, py = (e.clientY - b.top) / b.height;
+      c.style.transform = `perspective(900px) rotateY(${(px-.5)*14}deg) rotateX(${(.5-py)*14}deg) translateY(-8px)`;
+      c.style.setProperty('--mx', px*100 + '%'); c.style.setProperty('--my', py*100 + '%');
+    });
+    c.addEventListener('pointerleave', () => { c.style.transform = ''; });
+  });
+
+  /* magnetic buttons */
+  document.querySelectorAll('.btn').forEach(bn => {
+    bn.addEventListener('pointermove', e => { const b = bn.getBoundingClientRect(); bn.style.transform = `translate(${(e.clientX-b.left-b.width/2)*.25}px,${(e.clientY-b.top-b.height/2)*.35}px)`; });
+    bn.addEventListener('pointerleave', () => { bn.style.transform = ''; });
+  });
+}
+
+/* book tilt */
+const book = document.getElementById('book'), stg = book.parentElement;
+stg.addEventListener('pointermove', e => { const b = stg.getBoundingClientRect(); const px = (e.clientX-b.left)/b.width-.5, py = (e.clientY-b.top)/b.height-.5; book.style.transform = `rotateY(${-24 + px*30}deg) rotateX(${6 - py*16}deg)`; });
+stg.addEventListener('pointerleave', () => { book.style.transform = ''; });
+
+/* game board demo */
+(() => {
+  const board = document.getElementById('board'), grid = document.getElementById('grid');
+  let mode = 'o', timer = null, cells = [];
+  const sleep = ms => new Promise(r => { timer = setTimeout(r, ms); });
+  const build = n => {
+    grid.style.gridTemplateColumns = `repeat(${n},1fr)`; grid.innerHTML = '';
+    cells = []; for (let i = 0; i < n*n; i++) { const c = document.createElement('div'); c.className = 'c'; grid.appendChild(c); cells.push(c); }
+  };
+  const put = (i, col) => { const s = document.createElement('i'); s.className = 'st ' + col; cells[i].appendChild(s); requestAnimationFrame(() => requestAnimationFrame(() => s.classList.add('in'))); return s; };
+  let run = 0;
+  async function omok(id) {
+    board.classList.remove('rv'); build(15);
+    const N = 15, at = (r,c) => r*N + c;
+    const seq = [[7,7,'b'],[7,8,'w'],[6,6,'b'],[8,8,'w'],[5,5,'b'],[4,4,'w'],[8,6,'b'],[6,8,'w'],[9,5,'b'],[5,9,'w'],[6,7,'b'],[10,4,'w'],[8,7,'b'],[9,7,'w'],[5,7,'b'],[4,7,'w'],[6,5,'b'],[7,5,'w'],[7,6,'b'],[6,4,'w'],[9,6,'b'],[5,6,'w'],[10,6,'b']];
+    const stones = {};
+    for (const [r,c,col] of seq) { if (id !== run) return; stones[at(r,c)] = put(at(r,c), col); await sleep(calm ? 0 : 420); }
+    for (const r of [6,7,8,9,10]) stones[at(r,6)]?.classList.add('win');
+    await sleep(2600);
+  }
+  async function reversi(id) {
+    board.classList.add('rv'); build(8);
+    const N = 8, B = Array(64).fill(0), S = {};
+    const set = (i,v) => { B[i] = v; S[i] = put(i, v === 1 ? 'b' : 'w'); };
+    set(27,2); set(36,2); set(28,1); set(35,1);
+    const dirs = [[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]];
+    const flips = (i,p) => { const r0 = i>>3, c0 = i&7, out = []; if (B[i]) return out;
+      for (const [dr,dc] of dirs) { let r = r0+dr, c = c0+dc; const line = [];
+        while (r>=0&&r<N&&c>=0&&c<N&&B[r*N+c] === 3-p) { line.push(r*N+c); r+=dr; c+=dc; }
+        if (line.length && r>=0&&r<N&&c>=0&&c<N&&B[r*N+c] === p) out.push(...line); }
+      return out; };
+    let p = 1, pass = 0;
+    await sleep(500);
+    while (pass < 2 && id === run) {
+      const moves = []; for (let i = 0; i < 64; i++) { const f = flips(i,p); if (f.length) moves.push([i,f]); }
+      if (!moves.length) { pass++; p = 3-p; continue; } pass = 0;
+      moves.sort((a,b) => b[1].length - a[1].length + (Math.random()-.5)*4);
+      const corner = moves.find(([i]) => [0,7,56,63].includes(i)); const [i,f] = corner || moves[0];
+      set(i,p);
+      for (const j of f) { B[j] = p; const s = S[j]; s.classList.remove('flip'); void s.offsetWidth; s.classList.add('flip'); s.className = 'st in flip ' + (p === 1 ? 'b' : 'w'); }
+      p = 3-p; await sleep(calm ? 0 : 520);
+    }
+    await sleep(2600);
+  }
+  async function loop() { const id = ++run; clearTimeout(timer);
+    while (id === run) { if (mode === 'o') await omok(id); else await reversi(id); if (calm) break; } }
+  document.querySelectorAll('.gtabs button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.gtabs button').forEach(x => x.classList.toggle('on', x === b));
+    mode = b.dataset.g; loop();
+  }));
+  const gio = new IntersectionObserver(es => { if (es[0].isIntersecting) { loop(); gio.disconnect(); } }); gio.observe(board);
+})();
+
+/* duo curtain */
+const duo = document.querySelector('.duo-wrap');
+if (!calm && duo.getBoundingClientRect().top > innerHeight * .6) {
+  duo.classList.add('pre2');
+  const dio2 = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { duo.classList.remove('pre2'); dio2.disconnect(); } }), {threshold:.25});
+  dio2.observe(duo);
+}
+}
+</script>
+</body>
+</html>
