@@ -346,6 +346,31 @@ footer .copy{margin-top:20px;font:500 13px var(--en);color:#7880A8}
 @media (max-width:1080px){.wings{grid-template-columns:1fr 1fr}.prj{grid-template-columns:1fr;gap:16px}}
 @media (max-width:560px){.wings{grid-template-columns:1fr}.tree .mainbox{padding:26px 22px}.ptrack span{font-size:11.5px}}
 
+/* hybrid architecture */
+.arch{margin-top:96px}
+.archh{font-size:clamp(28px,3.2vw,42px);line-height:1.25;margin:0}
+.layers{display:grid;grid-template-columns:minmax(0,1fr) 92px minmax(0,1fr);align-items:stretch;margin-top:40px}
+.layer{padding:28px;border-radius:22px;border:1px solid var(--line);display:flex;flex-direction:column}
+.layer.loc{background:linear-gradient(160deg,rgba(45,80,230,.3),rgba(28,47,140,.12));border-color:rgba(126,150,255,.45)}
+.layer.big{background:linear-gradient(160deg,rgba(255,122,26,.18),rgba(255,61,46,.06));border-color:rgba(255,193,92,.4)}
+.ln{font:700 12.5px var(--en);letter-spacing:.12em;color:var(--sky)}.big .ln{color:var(--glow)}
+.layer h4{font-size:22px;margin:8px 0 10px}
+.layer>p{margin:0;color:#D7DCF5;font-size:15.5px}
+.layer .note{margin-top:auto;padding-top:18px;color:var(--mute);font-size:14px}
+.nodes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:20px}
+.nodes li{padding:10px 12px;border-radius:10px;background:rgba(7,11,36,.55);border:1px solid var(--line)}
+.nodes b{display:block;font:700 14px var(--kr)}.nodes span{font:700 11px var(--en);letter-spacing:.08em;color:var(--sky)}
+.brands{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:20px}
+.brands li{padding:14px;border-radius:10px;text-align:center;font:700 15px var(--en);background:rgba(7,11,36,.55);border:1px solid rgba(255,193,92,.3)}
+.bridge{position:relative;display:grid;place-items:center}
+.bridge::before{content:"";position:absolute;left:8px;right:8px;top:50%;height:2px;background:linear-gradient(90deg,var(--sky),var(--glow))}
+.bridge span{position:relative;font:700 12px/1.35 var(--kr);text-align:center;color:var(--ink);padding:8px 6px;border-radius:10px;background:var(--night);border:1px solid var(--line)}
+.why{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.why li{padding:18px 20px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.025)}
+.why b{display:block;font-size:17px;margin-bottom:4px}.why span{color:var(--mute);font-size:15px}
+@media (max-width:1080px){.layers{grid-template-columns:1fr}.bridge{height:64px}.bridge::before{left:50%;right:auto;top:0;bottom:0;width:2px;height:auto;background:linear-gradient(var(--sky),var(--glow))}.why{grid-template-columns:1fr}}
+@media (max-width:560px){.nodes{grid-template-columns:1fr 1fr}.layer{padding:22px 18px}}
+
 /* responsive */
 @media (max-width:1080px){
   .grid4,.mgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -446,6 +471,36 @@ footer .copy{margin-top:20px;font:500 13px var(--en);color:#7880A8}
       </ul>
       <figcaption>LUMI를 중심으로 미디어, 출판, 앱, 마케팅 사업이 연결된 구조</figcaption>
     </figure>
+  </div>
+  <div class="wrap">
+    <div class="arch reveal">
+      <p class="eyebrow b">Core Technology</p>
+      <h3 class="archh">로컬 AI가 운영하고,<br>초대형 AI가 함께 생각합니다</h3>
+      <p class="lead">LUMI는 하나의 AI에 기대지 않습니다. 여러 오픈소스 AI를 병렬로 묶어 각자 다른 역할을 맡기고, 큰 추론과 방대한 분석이 필요할 때만 글로벌 AI 기업의 초대형 모델을 함께 씁니다.</p>
+      <div class="layers">
+        <div class="layer loc">
+          <span class="ln">01 · 기본 엔진</span>
+          <h4>로컬 오픈소스 AI 병렬 구조</h4>
+          <p>우리 서버에서 돌아가는 여러 오픈소스 AI가 역할을 나눠 맡습니다. 데이터 수집부터 판단, 기록까지 시스템 전체를 내부에서 구성하고 운영합니다.</p>
+          <ul class="nodes"><li><b>MARK</b><span>시장 분석</span></li><li><b>RIS</b><span>리스크</span></li><li><b>KST</b><span>매매 판단</span></li><li><b>SIGNAL</b><span>신호</span></li><li><b>RESEARCH</b><span>뉴스·심리</span></li><li><b>DOCTOR</b><span>시스템 관리</span></li></ul>
+          <p class="note">외부 연결이 없어도 멈추지 않고, 데이터는 우리 안에 남습니다.</p>
+        </div>
+        <div class="bridge" aria-hidden="true"><span>필요할 때<br>병행</span></div>
+        <div class="layer big">
+          <span class="ln">02 · 병행 엔진</span>
+          <h4>초대형 AI 병행 설계</h4>
+          <p>거대 추론과 핵심 분석처럼 규모가 큰 일은 글로벌 AI 기업의 모델이 함께 처리합니다. 브로커와 에이전트마다 가장 알맞은 모델을 따로 붙였습니다.</p>
+          <ul class="brands"><li>ChatGPT</li><li>Claude</li><li>Gemini</li><li>Grok (xAI)</li></ul>
+          <p class="note">한 회사의 모델이 막혀도 다른 모델로 이어 갑니다.</p>
+        </div>
+      </div>
+      <ol class="why">
+        <li><b>독립성</b><span>핵심 운영은 로컬 AI가 맡아, 특정 기업의 정책이나 장애에 흔들리지 않습니다.</span></li>
+        <li><b>규모</b><span>방대한 분석은 초대형 AI와 나눠, 로컬 AI만으로는 벅찬 크기의 일도 처리합니다.</span></li>
+        <li><b>교차 검증</b><span>서로 다른 AI가 같은 문제를 보고, 의견이 갈리면 근거를 다시 확인합니다.</span></li>
+      </ol>
+      <p class="disc">ChatGPT, Claude, Gemini, Grok은 각 회사의 상표이며, 우피라는 각 회사의 공개 API를 이용합니다.</p>
+    </div>
   </div>
   <div class="wrap">
     <div class="console reveal" role="group" aria-label="LUMI 운영 콘솔 요약">
