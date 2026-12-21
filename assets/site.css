@@ -467,18 +467,54 @@ body.inner nav{background:rgba(7,11,36,.92);backdrop-filter:blur(12px);border-bo
   .ptabs{width:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:2px}
   .ptabs a{white-space:nowrap}
 }
-/* home: technology identity */
-.htech{padding-top:clamp(56px,7vw,96px);padding-bottom:clamp(40px,5vw,64px)}
-.htech-top{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,4vw,64px);align-items:start}
-.htech h2{font-size:clamp(28px,3vw,44px);line-height:1.25;margin:10px 0 16px}
-.htech .lead{color:var(--mute);margin-bottom:18px}
-.pillars{display:grid;gap:12px}
-.pillars li{padding:18px 20px;border-radius:14px;border:1px solid var(--line);background:rgba(28,47,140,.16)}
-.pillars b{display:block;font-size:17px;margin-bottom:4px}.pillars span{color:var(--mute);font-size:15px}
-.tstats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:36px 0 12px}
-.tstats div{padding:16px;border-radius:14px;background:rgba(7,11,36,.55);border:1px solid var(--line)}
-.tstats dt{font-size:13px;color:var(--mute)}.tstats dd{margin:4px 0 0;font:700 clamp(22px,2vw,30px) var(--en)}
-.htech .note{font-size:13px;color:var(--mute)}.htech .note a{color:var(--sky)}
-@media (max-width:980px){.htech-top{grid-template-columns:1fr}.tstats{grid-template-columns:repeat(3,1fr)}}
-@media (max-width:520px){.tstats{grid-template-columns:repeat(2,1fr)}}
-.htech+.hcards{padding-top:0}
+/* home: technology strip */
+main>.hstrip{padding:20px 0 24px;border-top:1px solid var(--line);background:rgba(7,11,36,.6)}
+.hstrip .wrap{display:grid;gap:14px}
+.tcap{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.tcap b{font-size:clamp(18px,1.6vw,22px)}
+.tcap i,.nline i{font-style:normal;color:var(--sky);font-size:14px;font-weight:600;margin-left:auto}
+.tstats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:0}
+.tstats div{padding:12px 16px;border-radius:12px;background:rgba(28,47,140,.18);border:1px solid var(--line)}
+.tstats dt{font-size:13px;color:var(--mute)}.tstats dd{margin:2px 0 0;font:700 clamp(20px,1.8vw,28px) var(--en)}
+.nline{display:flex;gap:14px;align-items:baseline;font-size:15px;color:var(--mute)}
+.nline span:not(.hk){color:var(--ink)}
+@media (max-width:980px){.tstats{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:520px){.tstats{grid-template-columns:repeat(2,1fr)}.nline{flex-wrap:wrap}}
+/* desktop: every page fits one screen, no scrolling */
+@media (min-width:861px) and (min-height:560px){
+  html,body{height:100%;overflow:hidden}
+  body{display:flex;flex-direction:column}
+  main{flex:1;min-height:0;display:flex;flex-direction:column}
+  main>.band,main>.hero{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+  main>.hstrip{flex:none;padding:18px 0 20px}
+  .inner main>.band{padding:clamp(14px,2.4vh,32px) 0}
+  .phead{flex:none;padding-top:calc(var(--navh) + 10px)}
+  .phead .wrap{padding-bottom:12px;align-items:flex-end}
+  .phead .crumb{font-size:12px;margin:0}
+  .phead .ptitle{font-size:clamp(24px,2.2vw,32px);margin:2px 0 0}
+  .phead .pdesc{font-size:14px;margin:2px 0 0}
+  .inner section.band h2{font-size:clamp(22px,2.1vw,32px);margin-bottom:8px}
+  .inner section.band .lead{margin-bottom:14px}
+  footer .info .fsep{display:inline}
+  .inner .arch{margin-top:0}
+  .inner .arch .archh{font-size:clamp(22px,2.1vw,32px)}
+  .inner .arch>.archh,.inner .arch>.lead{display:inline-block;vertical-align:bottom;width:calc(45% - 28px);margin:0 0 14px}
+  .inner .arch>.lead{width:55%;margin-left:28px}
+  :is(#biz,#media,#projects)>.wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);column-gap:56px;align-items:end}
+  :is(#biz,#media,#projects)>.wrap>*{grid-column:1/-1}
+  :is(#biz,#media,#projects)>.wrap>h2{grid-column:1;margin-bottom:14px}
+  :is(#biz,#media,#projects)>.wrap>.lead{grid-column:2;margin-bottom:14px}
+  .home .hero{min-height:0;padding-top:var(--navh)}
+  .home .hero .wrap{padding-top:0;padding-bottom:0}
+  footer{flex:none;padding:12px 0!important}
+  footer .top{display:none}
+  footer .wrap{display:flex;justify-content:space-between;gap:20px;align-items:center}
+  footer .info,footer .copy{margin:0!important;font-size:12px}
+  footer .info br{display:none}
+  .pboard{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .pboard .prj{margin:0}
+}
+
+.fsep{display:none}
+
+.inner .arch{margin-top:0}

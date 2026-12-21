@@ -109,3 +109,28 @@ stillOmok(11);
 }
 }
 
+/* desktop: scale the page body so each page fits one screen */
+(() => {
+  const q = matchMedia('(min-width: 861px) and (min-height: 560px)');
+  const fit = () => {
+    document.querySelectorAll('main > .band > .wrap, main > .hero > .wrap').forEach(w => {
+      w.style.zoom = ''; w.style.width = ''; w.style.maxWidth = ''; w.parentElement.style.overflowY = '';
+      if (!q.matches) return;
+      const box = w.parentElement, cs = getComputedStyle(box);
+      const avail = box.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+      const base = w.getBoundingClientRect().width;
+      let z = 1;
+      for (let k = 0; k < 5; k++) {
+        const need = w.getBoundingClientRect().height;
+        if (need <= avail + 1) break;
+        z = Math.max(.6, z * avail / need - .01);
+        w.style.zoom = z.toFixed(3); w.style.maxWidth = 'none'; w.style.width = (base / z).toFixed(0) + 'px';
+        if (z <= .6) break;
+      }
+      if (w.getBoundingClientRect().height > avail + 1) w.parentElement.style.overflowY = 'auto';
+    });
+  };
+  addEventListener('load', fit); addEventListener('resize', fit); q.addEventListener('change', fit);
+  if (document.fonts) document.fonts.ready.then(fit);
+  fit();
+})();
