@@ -362,7 +362,7 @@ nav.open .menu i:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
 @media (max-width:560px){.prin div{grid-template-columns:1fr;gap:4px}.hn span{display:none}.hn b{font-size:14px}}
 
 .media{background:radial-gradient(55% 70% at 10% 40%,rgba(255,61,46,.16),transparent 70%),var(--night)}
-.mgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:56px}
+.mgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:56px}
 .mch{position:relative;padding:28px 26px;border-radius:22px;border:1px solid var(--line);background:rgba(28,47,140,.2);display:flex;flex-direction:column}
 .mch .ico{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;background:var(--fire)}
 .mch .ico svg{width:26px;height:26px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -371,6 +371,7 @@ nav.open .menu i:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
 .mch p{color:var(--mute);font-size:15px;flex:1}
 .mch .soon{align-self:flex-start;margin-top:20px;font:700 12px var(--kr);padding:6px 12px;border-radius:99px;border:1px solid rgba(174,182,218,.35);color:var(--mute)}
 .media .disc{margin-top:22px}
+.mch.hot{border-color:rgba(255,122,26,.5);background:linear-gradient(160deg,rgba(255,61,46,.18),rgba(28,47,140,.25))}
 .vp{margin-top:40px;padding:26px 30px;border-radius:20px;background:linear-gradient(90deg,rgba(255,61,46,.16),rgba(45,80,230,.16));border:1px solid rgba(255,122,26,.35);display:grid;gap:6px}
 .vp b{font:900 clamp(20px,2vw,26px)/1.35 var(--kr)}
 .vp span{color:#D7DCF5;font-size:17px}
@@ -473,7 +474,7 @@ nav.open .menu i:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
     <div>
       <p class="eyebrow b">Core Platform · LUMI</p>
       <h2>모든 사업의 중심,<br>AI 금융 시스템 LUMI</h2>
-      <p class="lead">LUMI는 스스로 운영하고, 살아남고, 진화하도록 설계한 AI 금융 시스템입니다. 시장을 읽고 판단하는 모든 과정을 기록하고, 그 기록으로 매일 배웁니다.</p>
+      <p class="lead">LUMI는 스스로 운영하고, 살아남고, 진화하도록 설계한 AI 금융 시스템입니다. 국내 주식·해외 주식·코인 시장을 24시간 지켜보며 판단하는 모든 과정을 기록하고, 그 기록으로 매일 배웁니다.</p>
       <div class="prin">
         <div><b>생존 우선</b><span>수익보다 손실 관리가 먼저입니다.</span></div>
         <div><b>통제된 자율</b><span>AI가 운영하되, 중요한 결정은 사람이 승인합니다.</span></div>
@@ -505,8 +506,8 @@ nav.open .menu i:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
 <section class="band media" id="media">
   <div class="wrap">
     <p class="eyebrow">New Media · 준비 중</p>
-    <h2>LUMI의 하루를,<br>모두가 볼 수 있게</h2>
-    <p class="lead">AI가 시장을 읽고 판단하는 과정, 그리고 일과 생활에 AI를 쓰는 방법을 유튜브·블로그·카페에서 누구나 이해할 수 있게 공개합니다. 잘된 날도, 틀린 날도 그대로 보여 드립니다.</p>
+    <h2>LUMI의 24시간을,<br>모두가 볼 수 있게</h2>
+    <p class="lead">AI가 국내 주식·해외 주식·코인 시장을 운영하는 모습을 24시간 그대로 공개하고, 그 현장에서 나온 정확한 뉴스와 정보를 여러 채널로 전합니다. 잘된 날도, 틀린 날도 그대로 보여 드립니다.</p>
     <div class="vp reveal"><b>한쪽으로 기운 뉴스 말고, 국내와 해외를 함께 읽은 뉴스.</b><span>LUMI가 국내외 뉴스를 교차 확인해, 특정 매체나 이해관계에 치우치지 않은 하루의 핵심 뉴스만 골라 드립니다. 나만의 AI를 세팅할 필요 없이, 구독 한 번이면 됩니다. <em>준비 중</em></span></div>
     <div class="mgrid" id="mgrid"></div>
     <p class="disc">공개 콘텐츠는 연구·교육 목적이며, 특정 종목의 매수·매도를 권유하지 않습니다.</p>
@@ -617,6 +618,8 @@ const I = {
   ask:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/>',
   loop:'<path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/>',
   stack:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
+  live:'<circle cx="12" cy="12" r="2.5"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14"/>',
+  mail:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/>',
   arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>'
 };
 const svg = (k, cls='') => `<svg viewBox="0 0 24 24" class="${cls}">${I[k]}</svg>`;
@@ -631,13 +634,15 @@ document.getElementById('cards').innerHTML = biz.map(([i,t,e,d,s,l],n)=>
   `<article class="card reveal" style="--d:${n*.1}s"><span class="spot"></span><span class="en">${e}</span><div class="ico">${svg(i)}</div><h3>${t}</h3><p>${d}</p><span class="st ${s}">${l}</span></article>`).join('');
 
 const chans = [
-  ['play','유튜브','YouTube','LUMI 운영 일지와 AI 활용법을 영상으로 쉽게 풀어 드립니다.'],
-  ['book','블로그','Blog','시스템이 왜 그렇게 판단했는지, 기록과 데이터로 차근차근 정리합니다.'],
-  ['ask','카페','Cafe','AI와 금융 시스템에 관심 있는 사람들이 함께 묻고 배우는 공간입니다.'],
-  ['mega','뉴스레터','Newsletter','국내외 매체를 교차 확인해 고른 하루의 핵심 뉴스를 메일로 받아 보세요.']
+  ['live','24시간 라이브','Live','국내 주식·해외 주식·코인 시장을 운영하는 LUMI의 모습을 24시간 실시간으로 송출합니다.','준비 중'],
+  ['play','유튜브','YouTube','운영 일지와 AI 활용법을 영상으로 쉽게 풀어 드립니다.','곧 공개'],
+  ['book','블로그','Blog','시스템이 왜 그렇게 판단했는지, 기록과 데이터로 차근차근 정리합니다.','곧 공개'],
+  ['ask','카페','Cafe','AI와 금융 정보에 관심 있는 사람들이 함께 묻고 배우는 공간입니다.','곧 공개'],
+  ['mail','통합 뉴스레터','Daily Brief','국내 주식·해외 주식·코인의 하루 핵심 뉴스를 한 통에 담아 보내 드립니다.','차후 오픈'],
+  ['mail','분야별 뉴스레터','By Market','국내 주식, 해외 주식, 코인 중 필요한 분야만 골라 받아 보세요.','차후 오픈']
 ];
-document.getElementById('mgrid').innerHTML = chans.map(([i,t,e,d],n)=>
-  `<article class="mch reveal" style="--d:${n*.1}s"><div class="ico">${svg(i)}</div><span class="en">${e}</span><h3>${t}</h3><p>${d}</p><span class="soon">${n<3?'곧 공개':'차후 오픈'}</span></article>`).join('');
+document.getElementById('mgrid').innerHTML = chans.map(([i,t,e,d,l],n)=>
+  `<article class="mch reveal${n?'':' hot'}" style="--d:${(n%3)*.1}s"><div class="ico">${svg(i)}</div><span class="en">${e}</span><h3>${t}</h3><p>${d}</p><span class="soon">${l}</span></article>`).join('');
 
 const steps = [
   ['ask','사람이 묻고, AI가 넓힙니다','기획과 방향은 사람이 정하고, 조사와 구현은 AI와 함께 빠르게 해냅니다.'],
