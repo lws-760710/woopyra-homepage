@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>우피라 코어랩스 | WOOPYRA CORE LABS</title>
-<meta name="description" content="우피라 코어랩스(WOOPYRA CORE LABS)는 AI를 기반으로 미디어, 출판, 마케팅, 앱·프로그램 개발 사업을 하는 기업입니다.">
+<meta name="description" content="우피라 코어랩스(WOOPYRA CORE LABS)는 AI 금융 시스템 LUMI를 중심으로 미디어, 출판, 마케팅, 앱을 하나로 잇는 AI 통합 플랫폼 기업입니다.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="우피라 코어랩스">
 <meta property="og:title" content="우피라 코어랩스 | WOOPYRA CORE LABS">
@@ -328,12 +328,50 @@ body.boot{--intro:2.1s}
 @keyframes flick{0%,100%{transform:scale(1,1) rotate(0)}25%{transform:scale(.96,1.05) rotate(-1.5deg)}50%{transform:scale(1.03,.97) rotate(1deg)}75%{transform:scale(.98,1.04) rotate(-.5deg)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.duo-wrap.pre2 .ai,.duo-wrap.pre2 .fx{clip-path:none}.duo-wrap.pre2 .mid{scale:1}.pre{opacity:1;transform:none}#intro{display:none}.hero h1 .ln>span{transform:none}.say p span{color:var(--ink)}}
 
+/* platform v4 */
+.orb .mark{position:absolute;left:50%;top:50%;width:30%;translate:-50% -50%;overflow:visible;filter:drop-shadow(0 0 24px rgba(126,150,255,.55))}
+.orb .core{background:radial-gradient(circle at 50% 55%,rgba(45,80,230,.5),rgba(28,47,140,.25) 50%,transparent 72%)}
+.hero .sub .lu{color:#fff;font-family:var(--en);letter-spacing:.04em}
+.lumi{background:radial-gradient(55% 70% at 85% 45%,rgba(45,80,230,.28),transparent 70%),var(--deep)}
+.lrow{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(40px,6vw,100px);align-items:center}
+.prin{display:grid;gap:12px;margin-top:36px}
+.prin div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:18px 22px;border-radius:16px;border:1px solid var(--line);background:rgba(28,47,140,.2)}
+.prin b{font:700 17px var(--kr);color:#fff}
+.prin span{color:var(--mute);font-size:16px}
+.card .st{position:static;inset:auto;transform:none;z-index:auto}
+.lstat{margin-top:28px}.lstat .st{position:static;transform:none;display:inline-block;font:700 13px var(--kr);padding:7px 14px;border-radius:999px;border:1px solid}
+.disc{margin-top:14px;font-size:13px;color:#8D95BF}
+.hub{position:relative;aspect-ratio:1;width:min(100%,480px);justify-self:center}
+.hub .hl{position:absolute;inset:0;width:100%;height:100%}
+.hub .hl circle,.hub .hl path{fill:none;stroke:rgba(126,150,255,.35);stroke-width:.4;stroke-dasharray:1.2 1.2}
+.hc,.hn{position:absolute;translate:-50% -50%;display:grid;place-items:center;text-align:center;border-radius:50%}
+.hc{left:50%;top:50%;width:38%;aspect-ratio:1;background:radial-gradient(circle at 40% 35%,#3557F0,#1C2F8C 70%);box-shadow:0 0 0 10px rgba(45,80,230,.15),0 20px 60px rgba(45,80,230,.45);align-content:center;gap:4px}
+.hc b{font:700 clamp(28px,3vw,40px)/1 var(--en);letter-spacing:.06em}
+.hc span{font:500 13px var(--kr);color:#D4DBFF}
+.hn{width:27%;aspect-ratio:1;background:var(--night);border:1px solid rgba(126,150,255,.4);align-content:center;gap:2px}
+.hn b{font:700 16px var(--kr)}
+.hn span{font:500 11.5px/1.3 var(--kr);color:var(--mute);padding-inline:8px}
+.hn.n1{left:50%;top:12%}.hn.n2{left:88%;top:50%}.hn.n3{left:50%;top:88%}.hn.n4{left:12%;top:50%}
+.list>div{display:grid;grid-template-columns:140px minmax(0,1fr);gap:24px;align-items:center;padding:30px 8px;border-bottom:1px solid var(--line)}
+nav .menu{display:none;all:unset;cursor:pointer;width:44px;height:44px;display:none;place-content:center;gap:6px}
+nav .menu i{display:block;width:24px;height:2px;background:#F4F6FF;border-radius:2px;transition:transform .3s,opacity .3s}
+nav.open .menu i:nth-child(1){transform:translateY(8px) rotate(45deg)}
+nav.open .menu i:nth-child(2){opacity:0}
+nav.open .menu i:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+@media (max-width:1080px){.lrow{grid-template-columns:1fr}}
+@media (max-width:560px){.prin div{grid-template-columns:1fr;gap:4px}.hn span{display:none}.hn b{font-size:14px}}
+
 /* responsive */
 @media (max-width:1080px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.how .row{grid-template-columns:1fr}}
 @media (max-width:860px){
   .dots{display:none}
   .hero .wrap{grid-template-columns:1fr}.orb{justify-self:center;width:min(80%,420px)}
   nav ul{display:none}
+  nav .menu{display:grid}
+  nav.open{background:#070B24}
+  nav.open ul{display:grid;position:absolute;top:78px;left:0;right:0;gap:0;padding:8px max(5vw,16px) 20px;background:#070B24;border-bottom:1px solid var(--line)}
+  nav.open ul a{display:block;padding:14px 0;font-size:18px}
+  .list>div{grid-template-columns:1fr}
   .duo{grid-template-columns:1fr}.duo>div{min-height:520px}.duo-wrap .mid{display:none}
   .track{grid-template-columns:1fr}.track .line{display:none}
   .list a{grid-template-columns:1fr 24px}.list time{grid-column:1/-1}
@@ -350,12 +388,13 @@ body.boot{--intro:2.1s}
   <div class="w" id="iw"></div></div></div>
 <div class="dots" id="dots" role="navigation" aria-label="섹션 이동"></div>
 
-<div id="glow"></div><div class="cursor" id="cur"></div>
 <nav id="nav">
   <div class="wrap">
     <a class="logo" href="#top" aria-label="우피라 코어랩스 홈"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 655 140" overflow="visible"><g transform="translate(8.7,59.7) scale(0.6290)"><path d="M14,30 L34.8,110 Q40,130 45.2,116.4 L60.8,75.6 Q66,62 71.2,75.6 L86.8,116.4 Q92,130 104,130 H140 A25,25 0 0 0 140,80 H132 A25,25 0 0 1 132,30 H170" fill="none" stroke="#7E96FF" stroke-width="24" stroke-linejoin="round" stroke-linecap="round"/><path d="M177.5,19.7 Q172.0,17.8 169.0,3.6" fill="none" stroke="#C8F04B" stroke-width="3.12" stroke-linecap="round"/><circle cx="169.0" cy="3.6" r="4.42" fill="#C8F04B"></circle><path d="M186.6,18.9 Q193.1,11.1 195.1,-7.1" fill="none" stroke="#C8F04B" stroke-width="3.12" stroke-linecap="round"/><circle cx="195.1" cy="-7.1" r="4.42" fill="#C8F04B"></circle><path d="M193.1,24.1 Q200.9,24.9 212.3,13.1" fill="none" stroke="#C8F04B" stroke-width="3.12" stroke-linecap="round"/><circle cx="212.3" cy="13.1" r="4.42" fill="#C8F04B"></circle><path d="M194.4,32.4 Q194.9,34.8 205.9,34.9" fill="none" stroke="#C8F04B" stroke-width="3.12" stroke-linecap="round"/><circle cx="205.9" cy="34.9" r="4.42" fill="#C8F04B"></circle><circle cx="183.0" cy="30.0" r="9.10" fill="none" stroke="#C8F04B" stroke-width="7.80"/></g><g transform="translate(173.4,80.0) scale(0.6000)" fill="none" stroke="#F6F7FB" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"><path transform="translate(0,0)" d="M0,0 L27,100 L55,32 L83,100 L110,0"/><path transform="translate(136,0)" d="M0,50 A50,50 0 1 0 100,50 A50,50 0 1 0 0,50"/><path transform="translate(262,0)" d="M0,50 A50,50 0 1 0 100,50 A50,50 0 1 0 0,50"/><path transform="translate(388,0)" d="M0,100 V0 H30 A27,27 0 0 1 30,54 H0"/><path transform="translate(472,0)" d="M0,0 L40,52 L80,0"/><path transform="translate(472,0)" d="M40,52 V100"/><path transform="translate(578,0)" d="M0,100 V0 H30 A27,27 0 0 1 30,54 H0"/><path transform="translate(578,0)" d="M28,54 L62,100"/><path transform="translate(666,0)" d="M0,100 L43,0 L86,100"/></g><g transform="translate(175.4,159.2) scale(0.1560)" fill="none" stroke="#F6F7FB" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"><path transform="translate(0,0)" d="M91,21 A50,50 0 1 0 91,79"/><path transform="translate(152,0)" d="M0,50 A50,50 0 1 0 100,50 A50,50 0 1 0 0,50"/><path transform="translate(312,0)" d="M0,100 V0 H30 A27,27 0 0 1 30,54 H0"/><path transform="translate(312,0)" d="M28,54 L62,100"/><path transform="translate(434,0)" d="M58,0 H0 V100 H58"/><path transform="translate(434,0)" d="M0,50 H48"/><path transform="translate(652,0)" d="M0,0 V100 H54"/><path transform="translate(766,0)" d="M0,100 L43,0 L86,100"/><path transform="translate(912,0)" d="M0,100 V0 H28 A25,25 0 0 1 28,50 H0"/><path transform="translate(912,0)" d="M28,50 H32 A25,25 0 0 1 32,100 H0"/><path transform="translate(1030,0)" d="M62,12 C54,2 42,0 32,0 C14,0 3,11 3,26 C3,58 64,42 64,74 C64,90 50,100 32,100 C20,100 7,95 1,84"/></g></svg></a>
-    <ul>
+    <button class="menu" id="menu" aria-label="메뉴 열기" aria-expanded="false" aria-controls="navlist"><i></i><i></i><i></i></button>
+    <ul id="navlist">
       <li><a href="#about">회사 소개</a></li>
+      <li><a href="#lumi">LUMI</a></li>
       <li><a href="#biz">사업 영역</a></li>
       <li><a href="#vision">비전</a></li>
       <li><a href="#news">소식</a></li>
@@ -369,11 +408,11 @@ body.boot{--intro:2.1s}
   <canvas id="net" aria-hidden="true"></canvas>
   <div class="wrap">
     <div>
-      <span class="kicker anim"><i></i>AI × Passion, 우직한 불꽃 우피라 코어랩스</span>
+      <span class="kicker anim"><i></i>AI 통합 플랫폼 · 우피라 코어랩스</span>
       <h1><span class="ln"><span style="--d:.1s"><b>AI를 통해</b></span></span><span class="ln"><span style="--d:.25s">내일을 밝히는 우피라</span></span></h1>
-      <p class="sub anim" style="--d:.24s">사람의 이야기에 AI의 힘을 더해 미래를 엽니다. 우피라 코어랩스는 <span class="rot" id="rot">미디어</span>로 일상에 닿는 혁신을 만들어 갑니다.</p>
+      <p class="sub anim" style="--d:.24s">우피라 코어랩스는 AI 금융 시스템 <b class="lu">LUMI</b>를 중심으로, <span class="rot" id="rot">미디어</span>까지 하나로 잇는 AI 통합 플랫폼 기업입니다.</p>
       <div class="btns anim" style="--d:.36s">
-        <a class="btn fire" href="#biz">우피라 둘러보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn fire" href="#lumi">LUMI 알아보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a class="btn ghost" href="#vision">우리의 비전</a>
       </div>
     </div>
@@ -381,18 +420,9 @@ body.boot{--intro:2.1s}
       <canvas id="globe"></canvas>
       <div class="ring r2"></div><div class="ring r3"></div>
       <div class="core"></div>
-      <svg class="flame" viewBox="0 0 120 160">
-        <defs>
-          <linearGradient id="f1" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FF3D2E"/><stop offset=".6" stop-color="#FF7A1A"/><stop offset="1" stop-color="#FFC15C"/></linearGradient>
-          <linearGradient id="f2" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FFC15C"/><stop offset="1" stop-color="#FFF3D6"/></linearGradient>
-          <linearGradient id="f3" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#2D50E6"/><stop offset="1" stop-color="#7E96FF"/></linearGradient>
-        </defs>
-        <path d="M60 4C66 34 98 52 98 96a38 38 0 0 1-76 0c0-20 10-30 18-40 2 12 8 18 14 20C52 54 50 28 60 4Z" fill="url(#f1)"/>
-        <path d="M62 62c4 18 22 26 22 46a24 24 0 0 1-48 0c0-12 6-18 11-24 2 8 6 11 9 12-2-12 1-24 6-34Z" fill="url(#f2)"/>
-        <circle cx="60" cy="122" r="9" fill="url(#f3)"/>
-      </svg>
-      <span class="tag t1">AI · Intelligence</span>
-      <span class="tag t2">Passion · Flame</span>
+      <svg class="mark" viewBox="0 -20 220 170"><path d="M14,30 L34.8,110 Q40,130 45.2,116.4 L60.8,75.6 Q66,62 71.2,75.6 L86.8,116.4 Q92,130 104,130 H140 A25,25 0 0 0 140,80 H132 A25,25 0 0 1 132,30 H170" fill="none" stroke="#F4F6FF" stroke-width="22" stroke-linejoin="round" stroke-linecap="round"/><circle cx="183" cy="30" r="12" fill="#FF7A1A"/></svg>
+      <span class="tag t1">LUMI · AI 금융 시스템</span>
+      <span class="tag t2">Platform · 통합 플랫폼</span>
     </div>
   </div>
   <div class="scrollcue">SCROLL<span></span></div>
@@ -406,13 +436,13 @@ body.boot{--intro:2.1s}
       <div class="big aiw" aria-label="AI"><svg viewBox="0 0 140 100"><path class="ln" d="M8 94 L45 6 L82 94 M24 58 H66 M122 6 V94"/><circle cx="45" cy="6" r="5.5"/><circle cx="122" cy="6" r="5.5"/></svg></div>
       <h3>AI 블루</h3>
       <p>데이터와 기술로 더 빠르고 정확하게. 조사하고, 만들고, 넓히는 일은 AI와 함께합니다.</p>
-      <div class="sw"><span style="background:#1C2F8C">Deep Cobalt<br>#1C2F8C</span><span style="background:#2D50E6">Cobalt<br>#2D50E6</span><span style="background:#7E96FF;color:#0E1640">Sky<br>#7E96FF</span></div>
+      <div class="sw"><span style="background:#1C2F8C">Deep<br>Cobalt</span><span style="background:#2D50E6">Cobalt</span><span style="background:#7E96FF;color:#0E1640">Sky</span></div>
     </div>
     <div class="fx">
       <div class="big pw" aria-label="Passion"><b>Passion</b></div>
       <h3>Passion 레드</h3>
       <p>사람의 이야기와 끈기로 끝까지. 방향을 정하고 마지막까지 다듬는 것은 사람의 몫입니다.</p>
-      <div class="sw"><span style="background:#FF3D2E">Flame<br>#FF3D2E</span><span style="background:#FF7A1A">Ember<br>#FF7A1A</span><span style="background:#FFC15C;color:#5A1A08">Glow<br>#FFC15C</span></div>
+      <div class="sw"><span style="background:#FF3D2E">Flame</span><span style="background:#FF7A1A">Ember</span><span style="background:#FFC15C;color:#5A1A08">Glow</span></div>
     </div>
   </div>
   <div class="mid" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 0 240 170" overflow="visible"><g transform="translate(0.0,0.0) scale(1.0000)"><path d="M14,30 L34.8,110 Q40,130 45.2,116.4 L60.8,75.6 Q66,62 71.2,75.6 L86.8,116.4 Q92,130 104,130 H140 A25,25 0 0 0 140,80 H132 A25,25 0 0 1 132,30 H170" fill="none" stroke="#7E96FF" stroke-width="24" stroke-linejoin="round" stroke-linecap="round"/><path d="M177.5,19.7 Q172.0,17.8 169.0,3.6" fill="none" stroke="#C8F04B" stroke-width="3.12" stroke-linecap="round"/><circle cx="169.0" cy="3.6" r="4.42" fill="#C8F04B"></circle><path d="M186.6,18.9 Q193.1,11.1 195.1,-7.1" fill="none" stroke="#C8F04B" stroke-width="3.12" stroke-linecap="round"/><circle cx="195.1" cy="-7.1" r="4.42" fill="#C8F04B"></circle><path d="M193.1,24.1 Q200.9,24.9 212.3,13.1" fill="none" stroke="#C8F04B" stroke-width="3.12" stroke-linecap="round"/><circle cx="212.3" cy="13.1" r="4.42" fill="#C8F04B"></circle><path d="M194.4,32.4 Q194.9,34.8 205.9,34.9" fill="none" stroke="#C8F04B" stroke-width="3.12" stroke-linecap="round"/><circle cx="205.9" cy="34.9" r="4.42" fill="#C8F04B"></circle><circle cx="183.0" cy="30.0" r="9.10" fill="none" stroke="#C8F04B" stroke-width="7.80"/></g></svg></div>
@@ -420,13 +450,37 @@ body.boot{--intro:2.1s}
 
 <section class="say" id="say"><div class="wrap"><p id="sayp">우리는 AI를 지성으로, Passion을 엔진으로 삼아 사람들의 일과 생활을 하루하루 더 낫게 바꿉니다.</p></div></section>
 
-<div class="huge" aria-hidden="true"><div id="huge"></div></div>
+
+<section class="band lumi" id="lumi">
+  <div class="wrap lrow">
+    <div>
+      <p class="eyebrow b">Core Platform · LUMI</p>
+      <h2>모든 사업의 중심,<br>AI 금융 시스템 LUMI</h2>
+      <p class="lead">LUMI는 스스로 운영하고, 살아남고, 진화하도록 설계한 AI 금융 시스템입니다. 시장을 읽고 판단하는 모든 과정을 기록하고, 그 기록으로 매일 배웁니다.</p>
+      <div class="prin">
+        <div><b>생존 우선</b><span>수익보다 손실 관리가 먼저입니다.</span></div>
+        <div><b>통제된 자율</b><span>AI가 운영하되, 중요한 결정은 사람이 승인합니다.</span></div>
+        <div><b>모든 판단의 기록</b><span>왜 사고 왜 팔았는지 설명할 수 있어야 합니다.</span></div>
+      </div>
+      <p class="lstat"><span class="st dev">모의 운영으로 검증 중</span></p>
+      <p class="disc">LUMI에 관한 공개 내용은 연구·교육 목적이며, 투자 권유나 투자 자문이 아닙니다.</p>
+    </div>
+    <div class="hub reveal" aria-label="LUMI를 중심으로 미디어, 출판, 마케팅, 앱이 연결된 구조">
+      <svg class="hl" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="38"/><path d="M50 12V88M12 50H88"/></svg>
+      <div class="hc"><b>LUMI</b><span>AI 금융 시스템</span></div>
+      <div class="hn n1"><b>미디어</b><span>운영 과정 공개</span></div>
+      <div class="hn n2"><b>출판</b><span>AI로 만든 책</span></div>
+      <div class="hn n3"><b>앱</b><span>일상의 AI 서비스</span></div>
+      <div class="hn n4"><b>마케팅</b><span>경험을 나누는 일</span></div>
+    </div>
+  </div>
+</section>
 
 <section class="band" id="biz">
   <div class="wrap">
     <p class="eyebrow">Business</p>
-    <h2>AI를 기반으로 하는 네 개의 사업</h2>
-    <p class="lead">네 사업은 따로 움직이지 않습니다. 콘텐츠가 기술을 만나고, 기술이 다시 콘텐츠를 키웁니다.</p>
+    <h2>하나의 플랫폼, 네 개의 길</h2>
+    <p class="lead">네 사업은 LUMI에서 뻗어 나온 길입니다. 기술은 콘텐츠가 되고, 콘텐츠는 다시 플랫폼을 키웁니다.</p>
     <div class="grid4" id="cards"></div>
   </div>
 </section>
@@ -500,7 +554,6 @@ body.boot{--intro:2.1s}
   <div class="wrap">
     <div class="head">
       <div><p class="eyebrow b">News</p><h2>공지사항</h2></div>
-      <a class="more" href="#news">전체 보기 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
     <div class="list" id="list"></div>
     
@@ -510,8 +563,8 @@ body.boot{--intro:2.1s}
 <section class="band cta" id="join">
   <div class="wrap">
     <h2>미래를 밝힐 다음 이야기를<br>우피라와 함께 만들어요</h2>
-    <p>협업 제안과 문의는 회사 메일로 보내 주세요.</p>
-    <a class="btn" href="#join">contact@woopyra.com <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <p>협업 제안과 문의는 회사 메일로 보내 주세요. 채용 공고는 준비되는 대로 이곳에서 안내합니다.</p>
+    <a class="btn" href="mailto:contact@woopyra.com">contact@woopyra.com <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </div>
 </section>
 
@@ -519,7 +572,7 @@ body.boot{--intro:2.1s}
   <div class="wrap">
     <div class="top">
       <a class="logo" href="#top" aria-label="우피라 코어랩스"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 655 140" overflow="visible"><g transform="translate(8.7,59.7) scale(0.6290)"><path d="M14,30 L34.8,110 Q40,130 45.2,116.4 L60.8,75.6 Q66,62 71.2,75.6 L86.8,116.4 Q92,130 104,130 H140 A25,25 0 0 0 140,80 H132 A25,25 0 0 1 132,30 H170" fill="none" stroke="#7E96FF" stroke-width="24" stroke-linejoin="round" stroke-linecap="round"/><path d="M177.5,19.7 Q172.0,17.8 169.0,3.6" fill="none" stroke="#C8F04B" stroke-width="3.12" stroke-linecap="round"/><circle cx="169.0" cy="3.6" r="4.42" fill="#C8F04B"></circle><path d="M186.6,18.9 Q193.1,11.1 195.1,-7.1" fill="none" stroke="#C8F04B" stroke-width="3.12" stroke-linecap="round"/><circle cx="195.1" cy="-7.1" r="4.42" fill="#C8F04B"></circle><path d="M193.1,24.1 Q200.9,24.9 212.3,13.1" fill="none" stroke="#C8F04B" stroke-width="3.12" stroke-linecap="round"/><circle cx="212.3" cy="13.1" r="4.42" fill="#C8F04B"></circle><path d="M194.4,32.4 Q194.9,34.8 205.9,34.9" fill="none" stroke="#C8F04B" stroke-width="3.12" stroke-linecap="round"/><circle cx="205.9" cy="34.9" r="4.42" fill="#C8F04B"></circle><circle cx="183.0" cy="30.0" r="9.10" fill="none" stroke="#C8F04B" stroke-width="7.80"/></g><g transform="translate(173.4,80.0) scale(0.6000)" fill="none" stroke="#F6F7FB" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"><path transform="translate(0,0)" d="M0,0 L27,100 L55,32 L83,100 L110,0"/><path transform="translate(136,0)" d="M0,50 A50,50 0 1 0 100,50 A50,50 0 1 0 0,50"/><path transform="translate(262,0)" d="M0,50 A50,50 0 1 0 100,50 A50,50 0 1 0 0,50"/><path transform="translate(388,0)" d="M0,100 V0 H30 A27,27 0 0 1 30,54 H0"/><path transform="translate(472,0)" d="M0,0 L40,52 L80,0"/><path transform="translate(472,0)" d="M40,52 V100"/><path transform="translate(578,0)" d="M0,100 V0 H30 A27,27 0 0 1 30,54 H0"/><path transform="translate(578,0)" d="M28,54 L62,100"/><path transform="translate(666,0)" d="M0,100 L43,0 L86,100"/></g><g transform="translate(175.4,159.2) scale(0.1560)" fill="none" stroke="#F6F7FB" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"><path transform="translate(0,0)" d="M91,21 A50,50 0 1 0 91,79"/><path transform="translate(152,0)" d="M0,50 A50,50 0 1 0 100,50 A50,50 0 1 0 0,50"/><path transform="translate(312,0)" d="M0,100 V0 H30 A27,27 0 0 1 30,54 H0"/><path transform="translate(312,0)" d="M28,54 L62,100"/><path transform="translate(434,0)" d="M58,0 H0 V100 H58"/><path transform="translate(434,0)" d="M0,50 H48"/><path transform="translate(652,0)" d="M0,0 V100 H54"/><path transform="translate(766,0)" d="M0,100 L43,0 L86,100"/><path transform="translate(912,0)" d="M0,100 V0 H28 A25,25 0 0 1 28,50 H0"/><path transform="translate(912,0)" d="M28,50 H32 A25,25 0 0 1 32,100 H0"/><path transform="translate(1030,0)" d="M62,12 C54,2 42,0 32,0 C14,0 3,11 3,26 C3,58 64,42 64,74 C64,90 50,100 32,100 C20,100 7,95 1,84"/></g></svg></a>
-      <ul><li><a href="#about">회사 소개</a></li><li><a href="#biz">사업 영역</a></li><li><a href="#vision">비전</a></li><li><a href="#news">소식</a></li><li><a href="#join">채용</a></li></ul>
+      <ul><li><a href="#about">회사 소개</a></li><li><a href="#lumi">LUMI</a></li><li><a href="#biz">사업 영역</a></li><li><a href="#vision">비전</a></li><li><a href="#news">소식</a></li><li><a href="#join">채용</a></li></ul>
     </div>
     <p class="info">상호 우피라 코어랩스 · 대표 이우섭 · 사업자등록번호 859-15-02821<br>서울특별시 강남구 강남대로62길 31-10, 104호 · contact@woopyra.com</p>
     <p class="copy">© 2026 WOOPYRA CORE LABS. All rights reserved.</p>
@@ -541,10 +594,10 @@ const I = {
 const svg = (k, cls='') => `<svg viewBox="0 0 24 24" class="${cls}">${I[k]}</svg>`;
 
 const biz = [
-  ['play','미디어','Media','유튜브, 블로그, 카페에서 AI를 일과 생활에 쓰는 실제 이야기를 누구나 따라 할 수 있게 전합니다.','prep','준비 중'],
-  ['book','출판','Publishing','사람이 기획과 이야기의 뼈대를 세우고 AI가 조사와 빈틈을 채워 책을 완성합니다. 출판 브랜드 아이보라.','run','운영 중'],
+  ['play','미디어','Media','유튜브, 블로그, 카페에서 LUMI가 실제로 운영되는 과정과 AI 활용법을 누구나 이해할 수 있게 공개합니다.','prep','준비 중'],
+  ['book','출판','Publishing','사람이 기획과 이야기의 뼈대를 세우고 AI가 조사와 빈틈을 채워 책을 완성합니다. 출판 브랜드 아이보라.','run','첫 책 출간'],
   ['mega','마케팅','Marketing','미디어와 출판을 직접 운영하며 얻은 경험으로, 브랜드가 알맞은 사람에게 닿도록 돕습니다.','prep','준비 중'],
-  ['code','앱·프로그램','Apps','오목·리버시 게임과 통합 투자 시스템을 만들고 있습니다. 이 기술은 SaaS 서비스로 이어집니다.','dev','개발 중']
+  ['code','앱·프로그램','Apps','플랫폼에서 쌓은 AI 기술을 오목·리버시 게임처럼 일상에서 쓰는 앱과 서비스로 만듭니다.','dev','개발 중']
 ];
 document.getElementById('cards').innerHTML = biz.map(([i,t,e,d,s,l],n)=>
   `<article class="card reveal" style="--d:${n*.1}s"><span class="spot"></span><span class="en">${e}</span><div class="ico">${svg(i)}</div><h3>${t}</h3><p>${d}</p><span class="st ${s}">${l}</span></article>`).join('');
@@ -558,17 +611,17 @@ document.getElementById('steps').innerHTML = steps.map(([i,t,d],n)=>
   `<div class="step reveal" style="--d:${n*.12}s"><div class="ic">${svg(i)}</div><div><h3>${t}</h3><p>${d}</p></div></div>`).join('');
 
 const stages = [
-  ['지금','불을 붙이다','출판과 첫 앱으로 우리의 방식이 통한다는 것을 보여 줍니다.','now'],
-  ['다음','불씨를 넓히다','미디어 채널과 여러 앱으로 더 많은 사람을 만나고, 같은 불꽃을 품은 동료들과 팀을 이룹니다.',''],
-  ['그다음','세상을 밝히다','쌓아 온 기술과 콘텐츠를 SaaS 서비스로 묶어, 일과 생활의 문제를 푸는 플랫폼을 가진 어엿한 기업으로 자랍니다.','']
+  ['지금','불을 붙이다','첫 책과 첫 앱을 내놓고, LUMI를 모의 운영으로 꼼꼼히 검증합니다.','now'],
+  ['다음','불씨를 넓히다','미디어 채널을 열어 LUMI의 운영 과정을 투명하게 나누고, 같은 불꽃을 품은 동료들과 팀을 이룹니다.',''],
+  ['그다음','세상을 밝히다','쌓아 온 기술과 콘텐츠를 LUMI 중심의 통합 플랫폼으로 묶어, 더 많은 사람이 AI의 힘을 누리는 기업으로 자랍니다.','']
 ];
 document.getElementById('track').insertAdjacentHTML('beforeend', stages.map(([k,t,d,c],n)=>
   `<div class="stage reveal ${c}" style="--d:${n*.18}s"><span class="dot"></span><small>${k}</small><h3>${t}</h3><p>${d}</p></div>`).join(''));
 
 const news = [['2026.12','우피라 코어랩스 공식 홈페이지를 열었습니다'],['2026.12','출판 브랜드 아이보라를 소개합니다'],['2026.12','우피라 코어랩스가 첫발을 내디뎠습니다']];
-document.getElementById('list').innerHTML = news.map(([d,t])=>`<a href="#news"><time>${d}</time><span>${t}</span>${svg('arrow')}</a>`).join('');
+document.getElementById('list').innerHTML = news.map(([d,t])=>`<div><time>${d}</time><span>${t}</span></div>`).join('');
 
-const words = ['AI','<em>Innovation</em>','미디어','출판','<em>Passion</em>','마케팅','앱·프로그램','<em>Future</em>'];
+const words = ['LUMI','<em>Platform</em>','AI 금융 시스템','미디어','<em>Passion</em>','출판','마케팅','앱','<em>Future</em>'];
 const run = words.map((w,i)=>`<span>${w}</span><i class="${i%2?'b':''}"></i>`).join('');
 document.getElementById('tick').innerHTML = run + run;
 
@@ -583,7 +636,7 @@ if (!calm0) {
 } else intro.remove();
 
 /* rotating word */
-const rot = document.getElementById('rot'), rw = ['미디어','출판','마케팅','앱 개발'];
+const rot = document.getElementById('rot'), rw = ['미디어','출판','마케팅','앱'];
 let ri = 0;
 const typeWord = async () => {
   if (calm0) return;
@@ -600,7 +653,7 @@ const typeWord = async () => {
 typeWord();
 
 /* side dots */
-const secs = [['top','처음'],['about','AI & Passion'],['biz','사업 영역'],['books','출판'],['game','게임'],['vision','비전'],['news','소식'],['join','함께하기']];
+const secs = [['top','처음'],['about','AI & Passion'],['lumi','LUMI'],['biz','사업 영역'],['books','출판'],['game','게임'],['vision','비전'],['news','소식'],['join','함께하기']];
 const dots = document.getElementById('dots');
 dots.innerHTML = secs.map(([id,l])=>`<a href="#${id}" data-id="${id}"><span>${l}</span></a>`).join('');
 const dio = new IntersectionObserver(es => es.forEach(e => {
@@ -621,7 +674,10 @@ const lightUp = () => {
 };
 addEventListener('scroll', lightUp, {passive:true}); lightUp();
 
-const nav = document.getElementById('nav');
+const nav = document.getElementById('nav'), menu = document.getElementById('menu');
+const setMenu = o => { nav.classList.toggle('open', o); menu.setAttribute('aria-expanded', o); menu.setAttribute('aria-label', o ? '메뉴 닫기' : '메뉴 열기'); };
+menu.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+document.querySelectorAll('#navlist a').forEach(a => a.addEventListener('click', () => setMenu(false)));
 const onScroll = () => nav.classList.toggle('on', scrollY > 40);
 addEventListener('scroll', onScroll, {passive:true}); onScroll();
 
@@ -676,7 +732,7 @@ function frame() {
     cx.fillStyle = dm < 200 ? '#FFC15C' : 'rgba(158,178,255,.85)';
     cx.beginPath(); cx.arc(a.x,a.y,a.r,0,7); cx.fill();
   }
-  for (const e of embers) {
+  if (false) for (const e of embers) {
     e.y -= e.v; e.w += .03; e.x += Math.sin(e.w)*.4;
     if (e.y < -10) Object.assign(e, newEmber(false));
     const fade = Math.min(1, e.y / H * 1.4);
@@ -723,38 +779,6 @@ function globe() {
   if (!calm) requestAnimationFrame(globe);
 }
 globe();
-
-/* huge marquee */
-const hw = ['WOOPYRA','AI','PASSION','CORE LABS','FUTURE'];
-const hrun = hw.map((w,i)=>`<span class="${i%2?'f':''}">${w}</span>`).join('');
-document.getElementById('huge').innerHTML = hrun + hrun;
-
-/* cursor + glow */
-if (matchMedia('(pointer:fine)').matches && !calm) {
-  const glow = document.getElementById('glow'), cur = document.getElementById('cur');
-  let x = innerWidth/2, y = innerHeight/2, gx2 = x, gy2 = y;
-  addEventListener('pointermove', e => { x = e.clientX; y = e.clientY; document.body.classList.add('cur'); });
-  document.addEventListener('pointerleave', () => document.body.classList.remove('cur'));
-  const follow = () => { gx2 = lerp(gx2, x, .12); gy2 = lerp(gy2, y, .12); glow.style.transform = `translate(${gx2}px,${gy2}px)`; cur.style.transform = `translate(${x}px,${y}px)`; requestAnimationFrame(follow); };
-  follow();
-  document.querySelectorAll('a, .card, .btn').forEach(el => { el.addEventListener('pointerenter', () => cur.classList.add('big')); el.addEventListener('pointerleave', () => cur.classList.remove('big')); });
-
-  /* card tilt + spotlight */
-  document.querySelectorAll('.card').forEach(c => {
-    c.addEventListener('pointermove', e => {
-      const b = c.getBoundingClientRect(), px = (e.clientX - b.left) / b.width, py = (e.clientY - b.top) / b.height;
-      c.style.transform = `perspective(900px) rotateY(${(px-.5)*14}deg) rotateX(${(.5-py)*14}deg) translateY(-8px)`;
-      c.style.setProperty('--mx', px*100 + '%'); c.style.setProperty('--my', py*100 + '%');
-    });
-    c.addEventListener('pointerleave', () => { c.style.transform = ''; });
-  });
-
-  /* magnetic buttons */
-  document.querySelectorAll('.btn').forEach(bn => {
-    bn.addEventListener('pointermove', e => { const b = bn.getBoundingClientRect(); bn.style.transform = `translate(${(e.clientX-b.left-b.width/2)*.25}px,${(e.clientY-b.top-b.height/2)*.35}px)`; });
-    bn.addEventListener('pointerleave', () => { bn.style.transform = ''; });
-  });
-}
 
 /* book tilt */
 const book = document.getElementById('book'), stg = book.parentElement;
